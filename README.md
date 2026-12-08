@@ -1,6 +1,6 @@
 # Stagnation Traps under Adaptive Learning: When a Held Rate Hike Costs Growth for Good
 
-Tohid Atashbar. Version v1.0, 8 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version v1.1, 8 December 2026. Not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24964315 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24964316 .
 
@@ -83,6 +83,14 @@ preference and `sigma` the inverse of the elasticity of intertemporal substituti
   computed, not proved. The basin radii are minima over a finite set of directions.
 - In the three parameter sets a period reads as a year, so holds of 12 to 16 periods are long.
 - The calibrated version of Benigno and Fornaro's model is not analysed.
+
+## Changes in version 1.1
+
+Version 1.1 changes no result. It corrects one entry of Table 1 (0.041 where version 1.0 had 0.042), draws
+Figure 1 again with two panels, and removes five wrong word breaks; the paper's last section lists the changes.
+This file is corrected in four sentences (whose determinacy condition is meant, what Figure 1 shows, where the
+held cuts are reported, which program reads which file), and `outputs/README.md` has two new notes, on
+`basins.txt` and on the threshold 0.0415 in `hikes.txt`.
 
 ## How to check
 
