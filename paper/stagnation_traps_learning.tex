@@ -145,12 +145,12 @@ Assume $\pw<\beta$ (equivalently $g^u>1$ when $\sigma>1$). Let $L_0\equiv L^u/g^
 Since $X\pw L^u=g^u$, $L_0=1/(X\pw)$, so in $Z_0$ we have $X\pw L^e\le1$ and growth stops: $g=1$ and $q=(\pw/(\beta(1+i)))^{1/\sigma}\le q_0$. Hence $T_c\le q_0c^e$ and $T_L=T_c/\Psi\le q_0c^e/\Psi\le L_0$, with equality in the first two when the ZLB binds. Both updated forecasts therefore stay in $Z_0$; for the ODE, $T$ maps the closed convex set $Z_0$ into itself, so $T(v)-v$ points into $Z_0$ on its boundary. The consumption forecast falls at least geometrically, by the factor $1-\bar\gamma(1-q_0)<1$ each period (at rate $1-q_0$ in the ODE), and the employment forecast follows it to zero because $T_L\le q_0c^e/\Psi$.
 \end{proof}
 
-So under learning the economy does not settle in $E_u$, except from forecasts exactly on its stable manifold: it is the tipping point between recovery and a collapse of expected demand with zero growth, the endogenous-growth analogue of the deflationary spiral in \hyperlink{cite.egh2008}{Evans et~al.} (\hyperlink{cite.egh2008}{2008}). Figure~\ref{fig:phase} shows the phase plane.
+So under learning the economy does not settle in $E_u$, except from forecasts exactly on its stable manifold: it is the tipping point between recovery and a collapse of expected demand with zero growth, the endogenous-growth analogue of the deflationary spiral in \hyperlink{cite.egh2008}{Evans et~al.} (\hyperlink{cite.egh2008}{2008}). Figure~\ref{fig:phase} shows the phase plane and two hikes on either side of the tipping threshold.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.78\textwidth]{phase_plane.png}
-\caption{Learning dynamics in the baseline model (calibration A: $\beta=0.99$, $\sigma=2$, $\gamma=1.05$, $\varpi$ from $\alpha=0.5$, $\pw=0.98$, $\gf=1.02$, constant gain $0.05$). Initial forecasts converge to full employment or collapse; the boundary is the stable manifold of the stagnation saddle. In the grid check of \texttt{hikes.py}, which uses the collapse region of Lemma~\ref{lem:collapse}, 40\% of the grid converges to full employment, 60\% collapses and no point is left unclassified. Code: \texttt{basins.py}, \texttt{fig.py}.}
+\includegraphics[width=\textwidth]{phase_plane.png}
+\caption{Learning dynamics in the baseline model (calibration A: $\beta=0.99$, $\sigma=2$, $\gamma=1.05$, $\varpi$ from $\alpha=0.5$, $\pw=0.98$, $\gf=1.02$, constant gain $0.05$). (a) Initial forecasts return to full employment or collapse; the boundary is the stable manifold of the stagnation saddle $E_u$. In the grid check of \texttt{hikes.py}, which uses the collapse region of Lemma~\ref{lem:collapse}, 40\% of the grid converges to full employment, 60\% collapses and no point is left unclassified. (b) Expected employment after an increase of the rule's intercept held for 20 periods from full employment: with a hike of 0.040 forecasts come close to the saddle and return, with a hike of 0.043 they collapse (Table~\ref{tab:baseline} has the threshold at 0.042). Code: \texttt{basins.py}, \texttt{fig.py}.}
 \label{fig:phase}
 \end{figure}
 
