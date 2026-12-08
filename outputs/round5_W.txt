@@ -1,0 +1,19 @@
+$ python round5.py W
+W {'sig': 0.5, 'beta': 0.98, 'gf': 1.04, 'ibar': 0.08, 'd': 0.02, 'n': 6, 'phi': 8}
+ E1 gap 0.0153  trap gap 0.0192  trap growth 1.0004 vs gf 1.0400000000000005
+ peg Jacobian eig [-0.61488436  7.97713047], lambda=7.977, e_u=[-0.15184975 -0.98840359], w.b=1.3897
+ basin radius r_B (relative, min over 24 directions) = 1.531% at angle 270 deg (c^e,L^e)
+  by direction (deg: %): {119: np.float64(26.18), 135: np.float64(21.67), 149: np.float64(18.85), 165: np.float64(16.62), 180: np.float64(12.0), 194: np.float64(4.04), 210: np.float64(2.52), 224: np.float64(1.93), 239: np.float64(1.65), 254: np.float64(1.53), 270: np.float64(1.53)}
+ distance to boundary along hold direction e_u: 1.678%
+ gain 0.02: N, D*(pp), D*((1+g lam)^N-1)/lam [should be ~flat], hold of a CUT of same size ->
+   N= 4 D*=8.8925  scaled=0.9005  cut-hold -> full
+   N= 8 D*=3.2415  scaled=0.9216  cut-hold -> full
+   N=12 D*=1.5376  scaled=0.9460  cut-hold -> full
+   N=16 D*=0.7880  scaled=0.9562  cut-hold -> full
+   N=20 D*=0.4185  scaled=0.9605  cut-hold -> full
+ gain 0.05: N, D*(pp), D*((1+g lam)^N-1)/lam [should be ~flat], hold of a CUT of same size ->
+   N= 4 D*=2.7075  scaled=0.9602  cut-hold -> full
+   N= 8 D*=0.5716  scaled=0.9790  cut-hold -> full
+   N=12 D*=0.1421  scaled=0.9826  cut-hold -> full
+   N=16 D*=0.0367  scaled=0.9835  cut-hold -> full
+   N=20 D*=0.0095  scaled=0.9841  cut-hold -> full

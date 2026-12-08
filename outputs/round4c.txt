@@ -1,0 +1,13 @@
+$ python round4c.py
+smallest expectation shock that tips, both c^e and L^e down by x (proportional): x = 0.353%
+smallest expectation shock that tips, L^e only: x = 50.000%
+smallest expectation shock that tips, c^e only: x = 3.179%
+E_1 relative to E_f: c 0.007583684866685481 % L 0.39526929220121687 %
+gain N   D*(intercept, pp)   avg realized rise in i (pp)
+0.05   4     18.23            0.506  (max 1.314)
+0.05   8      9.02            -0.271  (max 0.676)
+0.05  12      6.13            -0.536  (max 0.465)
+0.1   4      8.94            -0.144  (max 0.670)
+0.1   8      4.69            -0.611  (max 0.358)
+0.1  12      3.32            -0.782  (max 0.255)
+pass-through of a 1pp intercept rise to realized i: 0.07765432511728405 pp; 1/(1+phi*s/Psi-ish)

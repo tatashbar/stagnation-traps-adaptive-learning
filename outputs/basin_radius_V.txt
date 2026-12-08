@@ -1,0 +1,9 @@
+$ python basin_radius.py V
+V {'sig': 0.7, 'beta': 0.98, 'gf': 1.04, 'ibar': 0.06, 'd': 0.02, 'n': 3, 'phi': 5.428571428571429}
+ saddle E_1: relative distance from full employment 2.3452%, direction 252.82 deg
+ stage 1: 22 of 144 directions tip within 1.5 times the saddle distance; directions that tip: 210.0 to 262.5 deg
+ stage 1: smallest first tipping radius 2.3452% at 255.0 deg
+ stage 2: 98 directions from 243.00 to 267.00 deg, step 0.25 deg
+ basin radius r_B = 2.3400% at 256.75 deg   (saddle distance 2.3452%)
+ first tipping radius in the direction of the saddle: 2.3452%
+ inside check: 1800 shocks at 0.25, 0.5, 0.75, 0.9, 0.98 of r_B on 360 directions; not returning to full employment: 0

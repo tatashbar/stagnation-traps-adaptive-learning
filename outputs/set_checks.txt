@@ -1,0 +1,34 @@
+$ python set_checks.py
+A {'sig': 0.5, 'beta': 0.98, 'gf': 1.03, 'ibar': 0.02, 'd': 0.012, 'n': 6, 'phi': 8}
+  r-g=0.005423  d=0.0120  rho=0.020203  window 0<r-g<d<rho: True ;  n-a=5.0000  phi>n-a: True
+  full employment, rule: det analytic 0.230703  numeric 0.230703 ; trace analytic -0.962274  numeric -0.962274
+    eigenvalues analytic [-0.50924844 -0.45302548]  numeric [-0.50925027 -0.45302384]
+    trace condition phi > 2.9920 ; sufficient condition c(n-a+1) >= kap(1+a g): 1.4777 >= 0.2420
+  E_1: L=0.996047 g=1.021874 ; relative distance from full employment 0.3953% (L gap 0.3953%, c gap 0.0076%)
+  E_2: L=0.993445 g=1.016541 ; c_2 > sigma*kappa: 0.24624 > 0.05962 ; kink of the rule at L=0.997528 ; floor reached below L=0.995613
+    roots found numerically: [0.996047, 0.993445]
+    growth loss ln g^f - ln g_2 = 0.0131534 ; (d-(r-g))/(1-sigma) = 0.0131534 ; employment gap -ln L_2 = 0.0065767 ; sigma*loss = 0.0065767
+  held rate: det analytic -c(n-a)/Psi = -4.928420  finite differences -4.928413 ; lambda=7.9862 mu=-0.6171 ; 1+gain*mu=0.9691
+  Proposition 6, relative coordinates: K_u=1.7186  K_s=0.1117
+W {'sig': 0.5, 'beta': 0.98, 'gf': 1.04, 'ibar': 0.08, 'd': 0.02, 'n': 6, 'phi': 8}
+  r-g=0.000592  d=0.0200  rho=0.020203  window 0<r-g<d<rho: True ;  n-a=5.0000  phi>n-a: True
+  full employment, rule: det analytic 0.229937  numeric 0.229937 ; trace analytic -0.959821  numeric -0.959821
+    eigenvalues analytic [-0.49932384 -0.46049713]  numeric [-0.49932652 -0.46049466]
+    trace condition phi > 2.9978 ; sufficient condition c(n-a+1) >= kap(1+a g): 1.4707 >= 0.2421
+  E_1: L=0.984726 g=1.008472 ; relative distance from full employment 1.5277% (L gap 1.5274%, c gap 0.0308%)
+  E_2: L=0.980779 g=1.000405 ; c_2 > sigma*kappa: 0.24500 > 0.05933 ; kink of the rule at L=0.990426 ; floor reached below L=0.984067
+    roots found numerically: [0.984726, 0.980779]
+    growth loss ln g^f - ln g_2 = 0.0388153 ; (d-(r-g))/(1-sigma) = 0.0388153 ; employment gap -ln L_2 = 0.0194076 ; sigma*loss = 0.0194076
+  held rate: det analytic -c(n-a)/Psi = -4.905020  finite differences -4.905013 ; lambda=7.9772 mu=-0.6149 ; 1+gain*mu=0.9693
+  Proposition 6, relative coordinates: K_u=1.6212  K_s=0.1064
+V {'sig': 0.7, 'beta': 0.98, 'gf': 1.04, 'ibar': 0.06, 'd': 0.02, 'n': 3, 'phi': 5.428571428571429}
+  r-g=0.008436  d=0.0200  rho=0.020203  window 0<r-g<d<rho: True ;  n-a=2.5714  phi>n-a: True
+  full employment, rule: det analytic 0.311946  numeric 0.311946 ; trace analytic -1.093824  numeric -1.093824
+    eigenvalues analytic [-0.54691199 -0.54691199]  numeric [-0.54691202 -0.54691202]
+    trace condition phi > 1.4203 ; sufficient condition c(n-a+1) >= kap(1+a g): 0.8755 >= 0.1702
+  E_1: L=0.977595 g=1.006873 ; relative distance from full employment 2.3452% (L gap 2.2405%, c gap 0.6927%)
+  E_2: L=0.973379 g=1.000676 ; c_2 > sigma*kappa: 0.24312 > 0.08241 ; kink of the rule at L=0.989324 ; floor reached below L=0.976991
+    roots found numerically: [0.977595, 0.973379]
+    growth loss ln g^f - ln g_2 = 0.0385450 ; (d-(r-g))/(1-sigma) = 0.0385450 ; employment gap -ln L_2 = 0.0269815 ; sigma*loss = 0.0269815
+  held rate: det analytic -c(n-a)/Psi = -2.522963  finite differences -2.522962 ; lambda=4.0987 mu=-0.6156 ; 1+gain*mu=0.9692
+  Proposition 6, relative coordinates: K_u=1.6563  K_s=0.1055

@@ -1,0 +1,7 @@
+$ python learnable_sim.py
+E_f L=1.00000 g=1.03000 eig [-0.7204+0.2107j -0.7204-0.2107j] E-stable
+zlb L=0.98903 g=1.01589 eig [-0.6228  2.9668] E-unstable
+zlb L=0.97744 g=1.00103 eig [-0.3852+0.3186j -0.3852-0.3186j] E-stable
+E_f [0.24635 1.     ] E_1 [0.24525 0.98903] E_2 [0.2441  0.97744] lower bound on trap employment (g^f)^-sigma = 0.9766303586310613
+learnable.py:23: RuntimeWarning: overflow encountered in exp
+  L=min(L,1.0); S=1/(1+np.exp(-(L-self.Lm)/self.w))/self.S1

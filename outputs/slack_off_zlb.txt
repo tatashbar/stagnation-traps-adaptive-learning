@@ -1,0 +1,8 @@
+$ python slack_off_zlb.py
+sigma=2.0 beta=0.99 gf=1.02 ibar=0.06 phi=1.5 ; pi_w=1.02882 ; kink of the rule at L=0.96190 ; floor psi=1
+full employment: L=1 growth=1.0200 rate=0.0600 eigenvalues of DT-I (from below) [-0.7441 -0.4154]
+steady state: L=0.99429 growth=1.0171 rate=0.0509 psi=1.02295 beta*g^(1-sigma)=0.9734 eigenvalues [-0.6781  3.1905] not E-stable
+steady state: L=0.97198 growth=1.0056 rate=0.0158 psi=1.00000 beta*g^(1-sigma)=0.9845 eigenvalues [-0.4171 -0.7413] E-stable
+root of H at L=0.94204: implied growth 0.9900, not a steady state (|T(v)-v|=9.5e-03)
+learning at gain 0.05 from forecasts (0.9995, 0.9995) times full employment -> full employment (L=1.00000, growth=1.0200, rate=0.0600)
+learning at gain 0.05 from forecasts (0.99, 0.985) times full employment -> the slack steady state (L=0.97198, growth=1.0056, rate=0.0158)

@@ -1,0 +1,21 @@
+$ python round4b.py
+(2) zero floor, sigma>1 roots: growth at root
+  sig=1.5 L=0.8860 implied g=0.94090 (needs g>=1), beta*g^(1-s)=1.0000 psi=1.0000
+  sig=2.0 L=0.9044 implied g=0.97000 (needs g>=1), beta*g^(1-s)=1.0000 psi=1.0000
+  sig=3.0 L=0.9002 implied g=0.98489 (needs g>=1), beta*g^(1-s)=1.0000 psi=1.0000
+(3) basin boundary: largest L^e that still tips, for given c^e
+  c^e = 1.02 c^f: tips iff L^e < 1.00000
+  c^e = 1.01 c^f: tips iff L^e < 1.00000
+  c^e = 1.00 c^f: tips iff L^e < 0.98123
+  c^e = 0.99 c^f: tips iff L^e < 0.96705
+  c^e = 0.98 c^f: tips iff L^e < 0.94949
+  c^e = 0.95 c^f: tips iff L^e < 0.82294
+  c^e = 0.90 c^f: tips iff L^e < 0.80000
+  c^e = 0.80 c^f: tips iff L^e < 0.80000
+  E_1 = [0.2462592  0.99604731]  E_2 = [0.24624481 0.99344489]  E_f = [0.24627788 1.        ]
+  stable eigvec at E_1: EigResult(eigenvalues=array([-0.61894849,  7.99356104]), eigenvectors=array([[-0.89417899, -0.15283052],
+       [ 0.44770966, -0.98825241]]))
+  hike 0.061 x12: v_N = c 0.245765 (0.99792 c^f), L 0.996316; outcome full
+  hike 0.0615 x12: v_N = c 0.245761 (0.99790 c^f), L 0.996286; outcome trap
+  hike 0.01: temp c=0.24609 (0.9992 c^f) L=0.99888
+  hike 0.06: temp c=0.24518 (0.9956 c^f) L=0.99343

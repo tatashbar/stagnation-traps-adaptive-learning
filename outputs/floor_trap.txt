@@ -1,0 +1,8 @@
+$ python floor_trap.py
+ibar=r= 0.025140562130527178 closed {'a': 1.0, 'r': 0.02514, 'l1': np.float64(0.00276), 'lfloor': np.float64(0.00296), 'l2': np.float64(0.00473), 'lk': np.float64(0.00207), 'g2': 1.0203, 'exists': np.True_, 'phi_needed': 9.0}
+numeric roots |l| = [np.float64(0.00275885966380821), np.float64(0.004729065267270789)] kink |l|= 0.0020691447478561804
+E_f eig [-0.60759 -0.25905]
+L=0.997245 g=1.024332 c=0.24624 sigma*kappa=0.06022 resid=2.2e-16 eig [-0.63633 13.97726] E-unstable
+   analytic det -8.89413927193288 trace 13.340934171493847  numeric det -8.8941390198825 trace 13.3409338288224
+L=0.995282 g=1.020304 c=0.24623 sigma*kappa=0.06022 resid=0.0e+00 eig [-0.74799+0.65626j -0.74799-0.65626j] E-stable
+   analytic det 0.9901656476592036 trace -1.4959770878201886  numeric det 0.9901655066313257 trace -1.4959769822333586

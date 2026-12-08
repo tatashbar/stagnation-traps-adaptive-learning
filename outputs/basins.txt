@@ -1,0 +1,8 @@
+$ python basins.py
+stable eig -0.7145040047473531 vec [-0.17141  0.9852 ]
+manifold branch +: start [0.24388 0.98089] end [0.24059 1.00001] 13816
+manifold branch -: start [0.24388 0.98088] end [0.25219 0.0006 ] 17329
+fractions: full 0.39447731755424065 collapse 0.0 other 0.6055226824457594
+gain 0.01 critical Le at ce=cf: 0.9353516512318494  at ce=cu: 0.9808845530956204
+gain 0.05 critical Le at ce=cf: 0.9335763577596482  at ce=cu: 0.980884550699693
+gain 0.2 critical Le at ce=cf: 0.9249406637582067  at ce=cu: 0.980884550699693

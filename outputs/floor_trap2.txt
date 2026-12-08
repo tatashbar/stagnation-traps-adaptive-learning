@@ -1,0 +1,35 @@
+$ python floor_trap2.py
+r-g (log)= 0.005423306196747118  d= 0.012  rho= 0.020202707317519466  piw= 1.0144832008466182  utility bounded at E_f (beta g^(1-s)<1): True
+closed: |l1|= 0.003960525459235946  |l_floor|= 0.00439655351657208  |l2|= 0.0065766938032528754  g2= 1.0165407223635043  |l_kink|= 0.0024753284120224662
+numeric |l| roots: [np.float64(0.003960525459235911), np.float64(0.006576693803252824)]
+E_f eig [-0.50925 -0.45302]
+  L=0.996047 g=1.021874 c=0.24626 sig*kap=0.0596 psi=0.99066 beta*g^(1-s)=0.99066 [-0.61895  7.99356] E-unstable
+  L=0.993445 g=1.016541 c=0.24624 sig*kap=0.0596 psi=0.98807 beta*g^(1-s)=0.98807 [-0.75188+0.65325j -0.75188-0.65325j] E-stable
+
+sweep (gf, d): learnable root found / condition 0<r-g<d
+  gf=1.02 d=0.0: r-g=+0.0103 cond=False learnable(n=4,8,16,40)= [False, False, False, False]
+  gf=1.02 d=0.004: r-g=+0.0103 cond=False learnable(n=4,8,16,40)= [False, False, False, False]
+  gf=1.02 d=0.008: r-g=+0.0103 cond=False learnable(n=4,8,16,40)= [False, False, False, False]
+  gf=1.02 d=0.012: r-g=+0.0103 cond=True learnable(n=4,8,16,40)= [False, False, True, True]
+  gf=1.02 d=0.016: r-g=+0.0103 cond=True learnable(n=4,8,16,40)= [False, True, True, True]
+  gf=1.025 d=0.0: r-g=+0.0079 cond=False learnable(n=4,8,16,40)= [False, False, False, False]
+  gf=1.025 d=0.004: r-g=+0.0079 cond=False learnable(n=4,8,16,40)= [False, False, False, False]
+  gf=1.025 d=0.008: r-g=+0.0079 cond=True learnable(n=4,8,16,40)= [False, False, False, False]
+  gf=1.025 d=0.012: r-g=+0.0079 cond=True learnable(n=4,8,16,40)= [False, True, True, True]
+  gf=1.025 d=0.016: r-g=+0.0079 cond=True learnable(n=4,8,16,40)= [True, True, True, True]
+  gf=1.03 d=0.0: r-g=+0.0054 cond=False learnable(n=4,8,16,40)= [False, False, False, False]
+  gf=1.03 d=0.004: r-g=+0.0054 cond=False learnable(n=4,8,16,40)= [False, False, False, False]
+  gf=1.03 d=0.008: r-g=+0.0054 cond=True learnable(n=4,8,16,40)= [False, False, True, True]
+  gf=1.03 d=0.012: r-g=+0.0054 cond=True learnable(n=4,8,16,40)= [False, True, True, True]
+  gf=1.03 d=0.016: r-g=+0.0054 cond=True learnable(n=4,8,16,40)= [True, True, True, True]
+  gf=1.035 d=0.0: r-g=+0.0030 cond=False learnable(n=4,8,16,40)= [False, False, False, False]
+  gf=1.035 d=0.004: r-g=+0.0030 cond=True learnable(n=4,8,16,40)= [False, False, False, True]
+  gf=1.035 d=0.008: r-g=+0.0030 cond=True learnable(n=4,8,16,40)= [False, True, True, True]
+  gf=1.035 d=0.012: r-g=+0.0030 cond=True learnable(n=4,8,16,40)= [True, True, True, True]
+  gf=1.035 d=0.016: r-g=+0.0030 cond=True learnable(n=4,8,16,40)= [True, True, True, True]
+  gf=1.04 d=0.0: r-g=+0.0006 cond=False learnable(n=4,8,16,40)= [False, False, False, False]
+  gf=1.04 d=0.004: r-g=+0.0006 cond=True learnable(n=4,8,16,40)= [False, True, True, True]
+  gf=1.04 d=0.008: r-g=+0.0006 cond=True learnable(n=4,8,16,40)= [True, True, True, True]
+  gf=1.04 d=0.012: r-g=+0.0006 cond=True learnable(n=4,8,16,40)= [True, True, True, True]
+  gf=1.04 d=0.016: r-g=+0.0006 cond=True learnable(n=4,8,16,40)= [True, True, True, True]
+necessary-condition violations: 0 of 100

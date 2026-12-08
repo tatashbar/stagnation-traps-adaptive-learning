@@ -1,0 +1,11 @@
+$ python floor_sim.py
+E_f numeric det 0.15739368179549748 trace -0.8666357614297553
+E_f analytic det 0.1573937034074627 trace -0.8666355267834427
+grid outcomes (c in [.02,.30], L in [.90,1]): {'trap': 485, 'full': 140}
+deep slack grid: {'trap': 70, 'full': 30}
+gain 0.02: D* (pp per period) N=1,2,4,8,12: [inf inf inf inf inf]
+gain 0.05: D* (pp per period) N=1,2,4,8,12: [inf inf inf inf inf]
+gain 0.1: D* (pp per period) N=1,2,4,8,12: [  inf   inf   inf 4.755 3.295]
+cut 1pp x 8 -> full
+cut 2.5pp (to ZLB) x 20 -> full
+from trap, cut to 0 for 40 -> trap

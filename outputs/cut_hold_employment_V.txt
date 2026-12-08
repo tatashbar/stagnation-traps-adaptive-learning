@@ -1,0 +1,7 @@
+$ python cut_hold_employment.py V
+V {'sig': 0.7, 'beta': 0.98, 'gf': 1.04, 'ibar': 0.06, 'd': 0.02, 'n': 3, 'phi': 5.428571428571429} gain 0.05
+  N= 4  D*=5.9267 points  held cut of the same size -> full; largest employment during the hold 1.09704
+  N= 8  D*=1.8454 points  held cut of the same size -> full; largest employment during the hold 1.03231
+  N=12  D*=0.7529 points  held cut of the same size -> full; largest employment during the hold 1.01421
+  N=16  D*=0.3349 points  held cut of the same size -> full; largest employment during the hold 1.00674
+  N=20  D*=0.1543 points  held cut of the same size -> full; largest employment during the hold 1.00327

@@ -1,0 +1,36 @@
+$ python round4.py
+(1) smooth psi, flat below Lm
+ Lm=0.994 p=1: closed L2=0.993445 g2=1.016541; roots [0.994831 0.993445]
+    L=0.994831 g=1.019378 H'=+2.1671 c=0.2463 sig*kap=0.0596 [-0.5716  3.7561] unstable
+    L=0.993445 g=1.016541 H'=-1.0000 c=0.2462 sig*kap=0.0596 [-0.7519+0.6532j -0.7519-0.6532j] E-stable
+ Lm=0.995 p=2: closed L2=0.993445 g2=1.016541; roots [0.997058 0.993445]
+    L=0.997058 g=1.023949 H'=+4.6940 c=0.2463 sig*kap=0.0596 [-0.6157  7.5364] unstable
+    L=0.993445 g=1.016541 H'=-1.0000 c=0.2462 sig*kap=0.0596 [-0.7519+0.6532j -0.7519-0.6532j] E-stable
+ Lm=0.99 p=1: closed L2=0.993445 g2=1.016541; roots []
+ Lm=0.98 p=1: closed L2=0.993445 g2=1.016541; roots []
+(2) zero floor (d=0), r>g: number of ZLB steady states
+  sig=0.3 gf=1.01: r-g=+0.0235 ZLB roots=0
+  sig=0.3 gf=1.02: r-g=+0.0166 ZLB roots=0
+  sig=0.3 gf=1.03: r-g=+0.0098 ZLB roots=0
+  sig=0.5 gf=1.01: r-g=+0.0255 ZLB roots=0
+  sig=0.5 gf=1.02: r-g=+0.0206 ZLB roots=0
+  sig=0.5 gf=1.03: r-g=+0.0157 ZLB roots=0
+  sig=0.8 gf=1.01: r-g=+0.0285 ZLB roots=0
+  sig=0.8 gf=1.02: r-g=+0.0265 ZLB roots=0
+  sig=0.8 gf=1.03: r-g=+0.0245 ZLB roots=0
+  sig=1.5 gf=1.01: r-g=+0.0354 ZLB roots=1
+  sig=1.5 gf=1.02: r-g=+0.0404 ZLB roots=1
+  sig=1.5 gf=1.03: r-g=+0.0452 ZLB roots=1
+  sig=2.0 gf=1.01: r-g=+0.0404 ZLB roots=1
+  sig=2.0 gf=1.02: r-g=+0.0503 ZLB roots=1
+  sig=2.0 gf=1.03: r-g=+0.0600 ZLB roots=1
+  sig=3.0 gf=1.01: r-g=+0.0504 ZLB roots=1
+  sig=3.0 gf=1.02: r-g=+0.0701 ZLB roots=1
+  sig=3.0 gf=1.03: r-g=+0.0896 ZLB roots=1
+(3) E_1 at L= 0.9960473070779878  c= 0.2462592024872696  E_f c= 0.24627787942554158
+  basin boundary along L^e at c^e=c^f: tips if L^e < 1 - 0.01876551010170715
+  along c^e at L^e=1: tips if c^e < c^f*(1- 0.8999999999995907 )
+  hike 0.01: temp-eq L=0.998876 (dL=0.00112), i=0.0208, g=1.02922
+  hike 0.05: temp-eq L=0.994499 (dL=0.00550), i=0.0238, g=1.02616
+  hike 0.1: temp-eq L=0.989278 (dL=0.01072), i=0.0275, g=1.02252
+  grid in round 3: L^e in [0.90,1.0]; share of rows with L^e < L(E_1): 0.95

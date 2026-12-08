@@ -1,0 +1,15 @@
+$ python round4d.py
+Pegged-rate hike: i_t = ibar + D for N periods (realized rate), then the rule
+gain [1, 2, 4, 8, 12]
+0.02 [11.334, 5.206, 2.444, 0.903, 0.415]
+0.05 [4.688, 2.131, 0.721, 0.149, 0.037]
+0.1 [2.589, 0.914, 0.215, 0.019, 0.002]
+fine grid: c^e in [0.97,1.01] c^f, L^e in [0.97,1.0]
+  L^e=1.000:  FFFFFFFFF
+  L^e=0.995:  TTTTTTTFF
+  L^e=0.990:  TTTTTTTFF
+  L^e=0.985:  TTTTTTTFF
+  L^e=0.980:  TTTTTTFFF
+  L^e=0.975:  TTTTTTFFF
+  L^e=0.970:  TTTTTFFFF
+  columns c^e/c^f = [0.97  0.975 0.98  0.985 0.99  0.995 1.    1.005 1.01 ]

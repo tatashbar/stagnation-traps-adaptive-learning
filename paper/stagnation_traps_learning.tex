@@ -1,0 +1,626 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks,hyperfootnotes=false]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.25}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\pw}{\bar\pi_w}
+\newcommand{\ib}{\bar\imath}
+\newcommand{\gf}{g^{f}}
+\newcommand{\Ef}{E_f}
+
+\title{Stagnation Traps under Adaptive Learning:\\ When a Held Rate Hike Costs Growth for Good}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 8 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We study the Keynesian growth model of \hyperlink{cite.bf2018}{Benigno and Fornaro} (\hyperlink{cite.bf2018}{2018}), in which a zero lower bound (ZLB) on the policy rate creates a ``stagnation trap'' with low growth and slack, under adaptive learning in place of rational expectations. Four results. First, in Benigno and Fornaro's own setting ($\sigma>1$) the stagnation steady state is a saddle under steady-state Euler-equation learning, while full employment is E-stable under Benigno and Fornaro's condition for local determinacy; the trap is a tipping point between recovery and an expectational collapse, not a place the economy stays. Second, we characterize when a stagnation trap \emph{can} be learned. Writing $r-g$ for the log gap between the real rate and growth at full employment and $d$ for the fastest nominal wage deflation the labour market allows, a learnable trap at the ZLB requires an elasticity of intertemporal substitution above one and $r-g<d$, so that with a well-posed full employment ($r>g$) the window is $0<r-g<d$; with a zero floor on nominal wage growth no well-posed stagnation steady state at the ZLB exists under any expectations scheme. Conversely, when $\sigma<1$ and $r-g<d<\rho$, with $\rho$ the rate of time preference, a wage Phillips curve that sits at its floor around a point given in closed form has a stagnation steady state there, provided the ZLB binds and consumption is positive at that point, E-stable under a simple condition, with a growth loss of exactly $(d-(r-g))/(1-\sigma)$. Third, the trap is absorbing for monetary policy: once expectations have settled near it, no path of rate cuts dislodges it. Fourth, holding the policy rate above neutral suspends the stabilizing response that makes full employment learnable (\hyperlink{cite.howitt1992}{Howitt}, \hyperlink{cite.howitt1992}{1992}). In the linearized dynamics of the hold, and in the computed examples, the hike needed to tip the economy falls geometrically in the length of the hold, while the basin of full employment does not shrink. In two computed parameter sets where the economy withstands expectation shocks of 1.5\% and 2.3\%, holding the rate 0.14 points above neutral for 12 periods in the first, and 0.33 points for 16 periods in the second, sends it to a trap in which growth is near zero by the choice of the wage floor; in the computed cases, holding a cut instead returns it to full employment. A period reads as a year at these parameter values. The main caveat is that such wide basins require a high neutral nominal rate (6--8\%); at a neutral rate of 2\% the basin is so narrow that small pessimistic shocks tip the economy without any hike.
+\end{abstract}
+
+\noindent\textbf{Keywords:} stagnation traps; adaptive learning; E-stability; zero lower bound; endogenous growth; hysteresis; interest-rate pegs.
+
+\noindent\textbf{JEL codes:} E43, E52, O42, D84.
+
+\section{Introduction}
+
+Can a temporary monetary tightening lower an economy's growth rate permanently? In standard New Keynesian models the answer is no: the long run is pinned down by supply. Two ideas cut against this. Endogenous-growth models with demand effects, of which \hyperlink{cite.bf2018}{Benigno and Fornaro} (\hyperlink{cite.bf2018}{2018}) is a leading example, have two steady states: one with full employment and high growth, and a ``stagnation trap'' at the ZLB with slack and low growth, connected by pessimistic expectations. And under adaptive learning, which steady state an economy reaches depends on where expectations start and on what policy does along the way (\hyperlink{cite.eh2001}{Evans and Honkapohja}, \hyperlink{cite.eh2001}{2001}). Putting the two together gives a precise version of the hysteresis question: under learning, can a held rate hike push expectations across the boundary between the two steady states?
+
+Benigno and Fornaro argue that expectations select the equilibrium but do not analyse learning. As far as we can find, no paper studies the Benigno--Fornaro model under learning.\footnote{The closest title we found is a recent working paper, \hyperlink{cite.aoki}{Aoki} (\hyperlink{cite.aoki}{2026}). It studies a standard New Keynesian model without endogenous growth, in which agents learn expected inflation: the target steady state is E-stable when policy is close to the Taylor principle, a lower steady state created by the ZLB marks the boundary of its basin, as in \hyperlink{cite.egh2008}{Evans et~al.} (\hyperlink{cite.egh2008}{2008}), and fiscal policy is what moves the economy out of the low-inflation region. It has no growth margin and no held rate hike, so it does not overlap with the results below.} This paper does that, and asks three questions. Is the stagnation trap E-stable? When can it be? And when, and how cheaply, can monetary tightening tip a learning economy into it?
+
+\paragraph{Results.} In Benigno and Fornaro's own setting ($\sigma>1$, a constant floor on wage inflation) the answer to the first question is no (Section~\ref{sec:baseline}). At the ZLB the Euler equation pins down only the ratio of current to expected consumption, and higher expected employment raises expected growth and so lowers the real rate. That cross-feedback turns the ZLB's unit root into an explosive one, and the stagnation steady state is a saddle (Proposition~\ref{prop:saddle}). Full employment is E-stable under Benigno and Fornaro's condition for local determinacy (Proposition~\ref{prop:fe}). Far enough below the saddle, expectations collapse to zero growth (Lemma~\ref{lem:collapse}). So in the baseline the ``trap'' is a tipping point, as in the liquidity-trap models of \hyperlink{cite.egh2008}{Evans et~al.} (\hyperlink{cite.egh2008}{2008}) and \hyperlink{cite.ehm2022}{Evans et~al.} (\hyperlink{cite.ehm2022}{2022}). When the learning map is monotone, a global trichotomy holds and a comparison principle orders policy paths (Theorem~\ref{thm:G}, Corollary~\ref{cor:H}).
+
+The second question has a sharp answer (Section~\ref{sec:learnable}). With a wage Phillips curve $\psi(L)$, a ZLB steady state is learnable only if the elasticity of intertemporal substitution exceeds one ($\sigma<1$) and the curve is locally flat enough (Theorem~\ref{thm:K}). Every stagnation steady state satisfies $\beta g_s^{1-\sigma}=\psi(L_s)$, so a well-posed one must have falling nominal wages; this identity is Benigno and Fornaro's, who state it for $\sigma>1$, and only its reading for $\sigma<1$ is new (Theorem~\ref{thm:Z3}). It implies that a zero floor on nominal wage growth admits no well-posed stagnation steady state under any expectations scheme, and that a learnable trap requires $r-g<d$, which with a well-posed full employment gives the window $0<r-g<d$ (Theorem~\ref{thm:Z}). Conversely, when $\sigma<1$ and $r-g<d<\rho$, a Phillips curve that sits at its floor around a point given in closed form has a stagnation steady state there, provided the ZLB binds and consumption is positive there, E-stable under a simple condition, with a growth loss of exactly $(d-(r-g))/(1-\sigma)$ (Theorem~\ref{thm:Z2}). The learnable trap costs growth more than employment: the employment gap is exactly $\sigma$ times the growth loss.
+
+The third question is answered in Section~\ref{sec:policy}. The learnable trap sits at the ZLB, so once expectations have settled near it no rate cut moves them (Proposition~\ref{prop:absorb}). A central bank that raises the rate and holds it, rather than following its rule, makes full employment a saddle for the duration of the hold. This is \hyperlink{cite.howitt1992}{Howitt}'s (\hyperlink{cite.howitt1992}{1992}) peg instability carried into this model (Proposition~\ref{prop:P}). In the linearized dynamics of the hold, the tipping threshold therefore falls geometrically in the length of the hold, at rate $1+\bar\gamma\lambda$, while the basin radius of full employment, a property of the rule regime, does not depend on the hold at all (Proposition~\ref{prop:Q}). In computed examples with wide basins, hikes of a few tenths of a point held for 12 to 16 periods tip the economy into a trap, while holding a cut of the same size returns it to full employment.
+
+\paragraph{What we do not claim.} The learnability results use steady-state Euler-equation learning; we do not derive E-stability under infinite-horizon learning (\hyperlink{cite.preston2005}{Preston}, \hyperlink{cite.preston2005}{2005}). The separation result is proved for the linearized hold dynamics and is checked, not proved, for the nonlinear model. Wide basins need a high neutral nominal rate, 6--8\% in the examples; at a neutral rate of 2\% the basin of full employment is about 0.4\%, and then almost any pessimistic expectations shock tips the economy without a hike. The traps are growth traps, shallow in employment. And several ingredients are known: the steady-state identity is Benigno and Fornaro's, the peg instability is Howitt's, and that Benigno and Fornaro's determinacy condition implies E-stability at full employment is in the spirit of \hyperlink{cite.mccallum2007}{McCallum} (\hyperlink{cite.mccallum2007}{2007}).
+
+\section{Related literature}\label{sec:lit}
+
+\paragraph{Secular stagnation, hysteresis and growth.} The idea that demand shortfalls can have permanent effects goes back to the hysteresis literature (\hyperlink{cite.blanchardsummers1986}{Blanchard and Summers}, \hyperlink{cite.blanchardsummers1986}{1986}). Evidence that output does not return to its pre-recession trend (\hyperlink{cite.cerrasaxena2008}{Cerra and Saxena}, \hyperlink{cite.cerrasaxena2008}{2008}) and that business cycles leave long shadows on growth (\hyperlink{cite.fatas2000}{Fat{\'a}s}, \hyperlink{cite.fatas2000}{2000}) motivated models in which demand affects productivity through R\&D or technology adoption (\hyperlink{cite.acgm2019}{Anzoategui et~al.}, \hyperlink{cite.acgm2019}{2019}; \hyperlink{cite.bkm2019}{Bianchi et~al.}, \hyperlink{cite.bkm2019}{2019}). \hyperlink{cite.summers2014}{Summers} (\hyperlink{cite.summers2014}{2014}) revived ``secular stagnation''; \hyperlink{cite.em2014}{Eggertsson and Mehrotra} (\hyperlink{cite.em2014}{2014}) and \hyperlink{cite.emr2019}{Eggertsson et~al.} (\hyperlink{cite.emr2019}{2019}) formalize it in an overlapping-generations model where a negative natural rate and the ZLB produce a permanent slump with exogenous growth. \hyperlink{cite.bf2018}{Benigno and Fornaro} (\hyperlink{cite.bf2018}{2018}) put the ZLB together with Schumpeterian growth and show that pessimistic expectations can generate a stagnation trap: a steady state with slack, a binding ZLB and low growth, coexisting with full employment. \hyperlink{cite.gargasingh2021}{Garga and Singh} (\hyperlink{cite.gargasingh2021}{2021}) study optimal monetary policy with output hysteresis, and \hyperlink{cite.jst2020}{Jord{\`a} et~al.} (\hyperlink{cite.jst2020}{2026}) report evidence that monetary shocks have long-run effects on output. This paper takes Benigno and Fornaro's model as given and asks which of its steady states learning agents reach, and how policy changes that.
+
+\paragraph{Learning and E-stability.} The E-stability approach is set out in \hyperlink{cite.eh2001}{Evans and Honkapohja} (\hyperlink{cite.eh2001}{2001}), building on \hyperlink{cite.marcetsargent1989}{Marcet and Sargent} (\hyperlink{cite.marcetsargent1989}{1989}). In New Keynesian models, \hyperlink{cite.bullardmitra2002}{Bullard and Mitra} (\hyperlink{cite.bullardmitra2002}{2002}) show that Taylor-principle rules deliver learnability, and \hyperlink{cite.mccallum2007}{McCallum} (\hyperlink{cite.mccallum2007}{2007}) shows that determinacy implies E-stability in a broad class of linear models when agents use current-period information; Proposition~\ref{prop:fe} is in the same spirit in a nonlinear growth model: Benigno and Fornaro's condition for local determinacy implies E-stability. \hyperlink{cite.preston2005}{Preston} (\hyperlink{cite.preston2005}{2005}) argues that agents' decisions should depend on long-horizon forecasts, and the conditions under which Euler-equation and infinite-horizon learning give the same stability results are a known subtlety; we work with steady-state Euler-equation learning throughout and flag the difference as a limitation. \hyperlink{cite.howitt1992}{Howitt} (\hyperlink{cite.howitt1992}{1992}) shows that an interest-rate peg makes the rational-expectations equilibrium unstable under learning, so a central bank that fixes the rate cannot keep expectations anchored, and \hyperlink{cite.evansmcgough2018}{Evans and McGough} (\hyperlink{cite.evansmcgough2018}{2018}) show in New Keynesian models that under adaptive learning a peg at a higher rate is unstable and leads to falling inflation and output. Proposition~\ref{prop:P} is that result in the present model.
+
+\paragraph{Liquidity traps under learning.} \hyperlink{cite.bsu2001}{Benhabib et~al.} (\hyperlink{cite.bsu2001}{2001}) show that a Taylor rule with a ZLB creates a second, unintended steady state. Under learning, \hyperlink{cite.egh2008}{Evans et~al.} (\hyperlink{cite.egh2008}{2008}) find that the low steady state is a saddle and that pessimism beyond its stable manifold produces a deflationary spiral, and \hyperlink{cite.ehm2022}{Evans et~al.} (\hyperlink{cite.ehm2022}{2022}) obtain a three-steady-state structure with the outer steady states E-stable, where the low one is a corner with output equal to government spending. \hyperlink{cite.gibbs2018}{Gibbs} (\hyperlink{cite.gibbs2018}{2018}) shows that the secular-stagnation steady state of the Eggertsson--Mehrotra model, an overlapping-generations economy with downward nominal wage rigidity, is E-stable, in contrast to the liquidity-trap steady state of representative-agent New Keynesian models. The baseline here sides with the latter: its trap is a saddle. The learnable trap of Section~\ref{sec:learnable} is closer to his case, since it also rests on how wages respond to slack. \hyperlink{cite.asgu2018}{Arifovic et~al.} (\hyperlink{cite.asgu2018}{2018}) show that the liquidity-trap equilibrium of a New Keynesian model, which earlier work found unstable under least-squares learning, is stable under social (evolutionary) learning. Their result marks the scope of ours: our negative result for $\sigma\ge1$ (Corollary~\ref{cor:K}) holds under Euler-equation learning, not under every learning scheme. \hyperlink{cite.mertensravn2014}{Mertens and Ravn} (\hyperlink{cite.mertensravn2014}{2014}) study fiscal policy in an expectations-driven liquidity trap, and \hyperlink{cite.cubabordasingh2024}{Cuba-Borda and Singh} (\hyperlink{cite.cubabordasingh2024}{2024}) compare expectations-driven and fundamentals-driven persistent ZLB episodes under rational expectations; neither has learning together with endogenous growth.
+
+\paragraph{Downward wage rigidity.} \hyperlink{cite.sgu2016}{Schmitt-Groh{\'e} and Uribe} (\hyperlink{cite.sgu2016}{2016}, \hyperlink{cite.sgu2017}{2017}) build models in which downward nominal wage rigidity combines with pegs or the ZLB to produce jobless recoveries and liquidity traps. Theorem~\ref{thm:Z3} gives a sharp negative counterpart in the growth setting: with a zero floor on nominal wage growth, a well-posed stagnation steady state at the ZLB does not exist in the Benigno--Fornaro economy, under any expectations scheme. A learnable growth trap at the ZLB needs wages that can fall, at a rate exceeding $r-g$.
+
+\section{Model and learning}\label{sec:model}
+
+\subsection{The Benigno--Fornaro economy}
+
+We use the baseline model of \hyperlink{cite.bf2018}{Benigno and Fornaro} (\hyperlink{cite.bf2018}{2018}, Section~2). Time is discrete. Let $c_t=C_t/A_t$ be consumption normalized by productivity, $L_t\le1$ employment, and $g_{t+1}=A_{t+1}/A_t$ productivity growth, chosen at $t$ through innovation. Nominal wages grow at the rate $\psi(L_t)$, $W_t=\psi(L_t)W_{t-1}$, with $\psi$ nondecreasing. In Benigno and Fornaro's baseline wage inflation is constant, $\psi\equiv\pw$ (their equation (2.15)). A wage Phillips curve $\psi(L)$ with $\psi(1)=\pw$ is the downward-rigidity extension of their Section~4.2, where it enters as the floor $W_t\ge\psi(L_t)W_{t-1}$, which binds when there is slack; unlike there, we keep a policy rule that responds to employment. With wage inflation $\psi$, price inflation is $\pi_{t+1}=\psi/g_{t+1}$. The equilibrium conditions are
+\begin{align}
+c_t^{-\sigma}&=\beta(1+i_t)\,\psi^{-1}\,g_{t+1}^{1-\sigma}\,E_tc_{t+1}^{-\sigma}, \label{eq:euler}\\
+1&=\beta\chi\gamma\varpi\,E_t\big[(c_t/c_{t+1})^{\sigma}L_{t+1}\big]\,g_{t+1}^{-\sigma}\quad\text{if } g_{t+1}>1, \label{eq:entry}\\
+c_t&=\Psi L_t-\kappa(g_{t+1}-1),\qquad \kappa\equiv 1/(\chi(\gamma-1)), \label{eq:res}\\
+1+i_t&=\max\{(1+\ib)L_t^{\phi},1\}. \label{eq:rule}
+\end{align}
+Equation~\eqref{eq:euler} is the Euler equation, \eqref{eq:entry} free entry into innovation, \eqref{eq:res} the resource constraint and \eqref{eq:rule} the policy rule. Employment cannot exceed one: when the rule's rate would leave excess demand at $L_t=1$, we set $L_t=1$ and let the interest rate rise above the rule until the goods market clears (Lemma~\ref{lem:teq}). This treatment of forecasts above full employment is our convention, and we call it the employment cap. The parameters $\chi,\gamma,\varpi,\Psi$ are as in \hyperlink{cite.bf2018}{Benigno and Fornaro} (\hyperlink{cite.bf2018}{2018}). The full-employment steady state $\Ef$ has $L=1$, $\gf=(\beta\chi\gamma\varpi)^{1/\sigma}$ and $i=\ib$; the real rate there is $1+r=(1+\ib)\gf/\psi(1)=(\gf)^{\sigma}/\beta$. Write $r-g\equiv\ln(1+r)-\ln\gf$, $\rho\equiv-\ln\beta$ and $a\equiv(1-\sigma)/\sigma$. Lifetime utility on a balanced-growth path with growth $g$ is finite if and only if $\beta g^{1-\sigma}<1$; at $\Ef$ this is $r>g$. Throughout, a \emph{stagnation steady state} is a steady state with $L<1$ at which the ZLB binds ($i=0$), and a \emph{learnable trap} is a stagnation steady state that is E-stable.
+
+\subsection{Learning}
+
+Agents hold point forecasts $c^e$ and $L^e$ of next period's normalized consumption and employment, and use them in place of the conditional expectations in \eqref{eq:euler}--\eqref{eq:entry}, with $\psi$ in expected inflation evaluated at $L^e$. This is steady-state Euler-equation learning (\hyperlink{cite.eh2001}{Evans and Honkapohja}, \hyperlink{cite.eh2001}{2001}). Forecasts are updated by $v_{t+1}=v_t+\gamma_t(x_t-v_t)$, where $v=(c^e,L^e)$, $x_t=(c_t,L_t)$, and the gain is constant ($\gamma_t=\bar\gamma$) or decreasing ($\gamma_t=1/(t+t_0)$). The model is deterministic, so there is no Jensen term, and E-stability is invariant to which smooth invertible transform of $(c,L)$ agents forecast.
+
+\subsection{Temporary equilibrium}
+
+Let $q_t\equiv c_t/c^e$ and $X\equiv\chi\gamma\varpi$. Dividing free entry by the Euler equation gives
+\begin{equation}
+g=\max\Big\{1,\frac{X\psi(L^e)L^e}{1+i}\Big\},\qquad q^{\sigma}=\frac{\psi(L^e)\,g^{\sigma-1}}{\beta(1+i)},\qquad F(L)\equiv\Psi L-q(L)c^e-\kappa(g(L)-1)=0. \label{eq:teq}
+\end{equation}
+
+\begin{lemma}[Temporary equilibrium]\label{lem:teq}
+Let $\sigma>0$ and $\phi>0$. For any forecasts $c^e>0$, $L^e>0$ the temporary equilibrium exists and is unique.
+\end{lemma}
+\begin{proof}
+(i) When $X\psi L^e/(1+i)<1$ we set $g=1$, and free entry must hold as an inequality; with $g=1$ the Euler block gives exactly the right-hand side $X\psi L^e/(1+i)<1$, as required. Otherwise free entry holds with equality. So $g(L)$ in \eqref{eq:teq} is the unique growth choice for each $L$. (ii) $i(L)$ is continuous and weakly increasing in $L$, so $g$ is continuous and weakly decreasing in $L$. Where $g>1$, substituting $g=X\psi L^e/(1+i)$ into $q$ gives $q=\psi\,(XL^e)^{(\sigma-1)/\sigma}\beta^{-1/\sigma}/(1+i)$, and where $g=1$, $q^{\sigma}=\psi/(\beta(1+i))$. In both cases $q$ falls when $i$ rises, for every $\sigma>0$, and $q$ is continuous across the switch. So $q$ is continuous and weakly decreasing in $L$, and $F$ is continuous. (iii) $\Psi L$ is strictly increasing and $-qc^e$ and $-\kappa(g-1)$ are weakly increasing, so $F$ is strictly increasing. (iv) For small $L$ the ZLB binds and $F(0^+)=-qc^e-\kappa(g-1)<0$; as $L\to\infty$, $i\to\infty$, $q\to0$, $g\to1$ and $F\to\infty$. There is exactly one root. If the root exceeds one, set $L=1$; $F(1;i)$ is continuous and strictly increasing in $i$ and changes sign, so the market-clearing rate is unique.
+\end{proof}
+
+The lemma holds for every $\sigma>0$, so it also covers the case $\sigma<1$ of Sections~\ref{sec:learnable} and~\ref{sec:policy}. The learning map is $T(c^e,L^e)=(qc^e,L)$. A steady state is E-stable if all eigenvalues of $DT-I$ have negative real parts.
+
+\section{The baseline: the trap is a tipping point}\label{sec:baseline}
+
+In this section $\psi\equiv\pw$ and $\sigma>1$, as in Benigno and Fornaro. Their stagnation steady state $E_u$ has $i=0$, $g^u=(\beta/\pw)^{1/(\sigma-1)}$ and $L^u=(g^u/\gf)^{\sigma}<1$.
+
+\begin{proposition}[The stagnation steady state is a saddle]\label{prop:saddle}
+Suppose $g^u>1$, $c^u>0$ and $L^u<(1+\ib)^{-1/\phi}$. Then at $E_u$
+\[
+DT-I=\begin{pmatrix}0&\alpha\\ 1/\Psi& b-1\end{pmatrix},\qquad \alpha=\frac{c^u(\sigma-1)}{\sigma L^u}>0,\quad b=\frac{\alpha+\kappa g^u/L^u}{\Psi},
+\]
+and $\det(DT-I)=-\alpha/\Psi<0$. So $E_u$ is a saddle of the E-stability ODE, and under constant gain the learning map has an eigenvalue $1+\bar\gamma\lambda_+>1$.
+\end{proposition}
+\begin{proof}
+At the ZLB with $g>1$, $g=X\pw L^e$ and $X\pw L^u=g^u$, so $q(L^e)=(L^e/L^u)^{(\sigma-1)/\sigma}$, $T_c=q(L^e)c^e$ and $T_L=[q(L^e)c^e+\kappa(g^uL^e/L^u-1)]/\Psi$. Differentiating at $E_u$, where $q=1$, gives the matrix.
+\end{proof}
+
+The intuition is that at the ZLB the Euler equation fixes only $c_t/c^e$, which gives the consumption forecast a unit root ($[DT-I]_{11}=0$). Higher expected employment raises expected growth and, at a fixed nominal rate, lowers the real rate, so $q$ rises with $L^e$ ($\alpha>0$). That cross-feedback makes the unit root explosive. The same argument covers a rising wage Phillips curve, $\psi'\ge0$, and $\sigma=1$ when $\psi'>0$.
+
+\begin{proposition}[Full employment is E-stable]\label{prop:fe}
+Let $s\equiv c^f+\kappa\gf$, $D\equiv\Psi+\phi s$ and $m\equiv c^f(\sigma-1)/\sigma+\kappa\gf$. At $\Ef$, treating $L$ as locally unrestricted,
+\[
+DT-I=\begin{pmatrix}-c^f\phi/D & c^f((\sigma-1)\Psi-\phi\kappa\gf)/(\sigma D)\\ 1/D & m/D-1\end{pmatrix},
+\]
+with $\det=c^f(\phi-(\sigma-1)/\sigma)/D$ and $\operatorname{tr}=[\kappa-c^f/\sigma-\phi(2c^f+\kappa\gf)]/D$. $\Ef$ is E-stable if and only if $\phi>\max\{1-1/\sigma,\ (\kappa-c^f/\sigma)/(2c^f+\kappa\gf)\}$. The second bound is below $1/\gf$, so Benigno and Fornaro's assumption (3.28), $\phi>\max\{1-1/\sigma,1/\gf\}$, under which they show local determinacy, implies E-stability.
+\end{proposition}
+
+Both Jacobians match finite differences to six decimals (\texttt{check1.py}, with the employment cap switched off). With the cap, $L\le1$, the learning map has a kink at $\Ef$, and the Jacobian of the proposition is the one on the side of the rule regime, where forecasts lie after a pessimistic shock. On the side where the cap binds, $T_L=1$ and $DT-I$ is upper triangular with diagonal entries $-c^f/(c^f+\kappa\gf)$ and $-1$, so that one-sided Jacobian is stable for every $\phi$. We do not prove that two stable one-sided Jacobians make the kinked map locally stable; in the simulations of Section~\ref{sec:policy}, forecasts near $\Ef$ return to it from every direction tested.
+
+\begin{lemma}[Collapse region]\label{lem:collapse}
+Assume $\pw<\beta$ (equivalently $g^u>1$ when $\sigma>1$). Let $L_0\equiv L^u/g^u$ and $q_0\equiv(\pw/\beta)^{1/\sigma}<1$. The set $Z_0=\{L^e\le L_0,\ q_0c^e/\Psi\le L_0\}$ is forward invariant under the E-stability ODE and under constant gain $\bar\gamma\le1$, and every path in it converges to $(0,0)$.
+\end{lemma}
+\begin{proof}
+Since $X\pw L^u=g^u$, $L_0=1/(X\pw)$, so in $Z_0$ we have $X\pw L^e\le1$ and growth stops: $g=1$ and $q=(\pw/(\beta(1+i)))^{1/\sigma}\le q_0$. Hence $T_c\le q_0c^e$ and $T_L=T_c/\Psi\le q_0c^e/\Psi\le L_0$, with equality in the first two when the ZLB binds. Both updated forecasts therefore stay in $Z_0$; for the ODE, $T$ maps the closed convex set $Z_0$ into itself, so $T(v)-v$ points into $Z_0$ on its boundary. The consumption forecast falls at least geometrically, by the factor $1-\bar\gamma(1-q_0)<1$ each period (at rate $1-q_0$ in the ODE), and the employment forecast follows it to zero because $T_L\le q_0c^e/\Psi$.
+\end{proof}
+
+So under learning the economy does not settle in $E_u$, except from forecasts exactly on its stable manifold: it is the tipping point between recovery and a collapse of expected demand with zero growth, the endogenous-growth analogue of the deflationary spiral in \hyperlink{cite.egh2008}{Evans et~al.} (\hyperlink{cite.egh2008}{2008}). Figure~\ref{fig:phase} shows the phase plane.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{phase_plane.png}
+\caption{Learning dynamics in the baseline model (calibration A: $\beta=0.99$, $\sigma=2$, $\gamma=1.05$, $\varpi$ from $\alpha=0.5$, $\pw=0.98$, $\gf=1.02$, constant gain $0.05$). Initial forecasts converge to full employment or collapse; the boundary is the stable manifold of the stagnation saddle. In the grid check of \texttt{hikes.py}, which uses the collapse region of Lemma~\ref{lem:collapse}, 40\% of the grid converges to full employment, 60\% collapses and no point is left unclassified. Code: \texttt{basins.py}, \texttt{fig.py}.}
+\label{fig:phase}
+\end{figure}
+
+\subsection{Global structure when the learning map is monotone}
+
+Let $I=(0,c^f]\times(0,1]$ and $L_k(\ib)=(1+\ib)^{-1/\phi}$, the kink of the rule.
+
+\begin{lemma}[Monotone learning map]\label{lem:mono}
+If $\phi\le\phi_c\equiv(\sigma-1)\Psi L_kL^u/(\kappa g^u)$, then $T$ is order-preserving on $I$, maps $I$ into $I$, and is decreasing in $\ib$. The constant-gain map $(1-\bar\gamma)\mathrm{Id}+\bar\gamma T$ is order-preserving for any $\bar\gamma\in(0,1]$.
+\end{lemma}
+
+The proof computes the four partial derivatives of $T$ from \eqref{eq:teq}; only $\partial T_c/\partial L^e$ can be negative, and it is nonnegative under the stated bound. The bound $\phi_c$ depends on $\phi$ through $L_k$. In calibration A, $\phi_c=2.04$ at $\phi=1$. In a second calibration B, with a stagnation gap of 7.5\%, the size of the output gap in Benigno and Fornaro's calibrated unemployment steady state, $\phi_c=6.19$ at $\phi=1.5$, and the formula gives $6.11$ at $\phi=1$. So the lemma applies at their $\phi=1$ in both. On a $120\times120$ grid of forecasts there are no violations of monotonicity (\texttt{round2\_checks.py}: calibration A at $\phi=1$ and $1.5$, calibration B at $\phi=1.5$).
+
+\begin{theorem}[Global trichotomy]\label{thm:G}
+Assume the hypotheses of Proposition~\ref{prop:saddle}, $\ib>0$, $\phi<\phi_c$, $c^u<c^f$, $\kappa g^u/L^u<\Psi$, and that $\Ef$ is E-stable (Proposition~\ref{prop:fe}). Then the ODE $\dot v=T(v)-v$ is a planar cooperative system on $I$ whose rest points in the closure of $I$ are the origin, $E_u$ and $\Ef$. Every trajectory in $I$ converges to $\Ef$, to $E_u$, or to the origin. The set converging to $\Ef$ is open in $I$ and is an upper set; the set that collapses to the origin is open and is a lower set. The set converging to $E_u$ is the stable manifold of the saddle; it separates the other two and contains no two points of which one lies strictly below the other in both coordinates, so it is a weakly decreasing curve.
+\end{theorem}
+\begin{proof}
+\emph{Rest points.} A rest point with $c^e>0$ has $q=1$ and $L=L^e$. With $g=1$ this needs $1+i=\pw/\beta<1$, which is impossible. With $g>1$ at the ZLB it is $E_u$. With $g>1$ and the rule active, dividing the two steady-state conditions by their values at $\Ef$ gives $L^{\phi-(\sigma-1)/\sigma}=1$, so $L=1$, because E-stability of $\Ef$ implies $\phi>1-1/\sigma$. On the edge $c^e=0$ a rest point with $L>0$ would need $g>1$ and $\Psi L=\kappa(g-1)<\kappa X\pw L=\kappa g^uL/L^u<\Psi L$, a contradiction; on the edge $L^e=0$ with $c^e>0$, $T_L>0$. So the origin is the only rest point on the edges.
+
+\emph{Convergence.} By Lemma~\ref{lem:mono}, $T$ is order-preserving on $I$ and maps $I$ into $I$, so $I$ is forward invariant and the vector field $T(v)-v$ satisfies the Kamke condition. $T$ is continuous and piecewise smooth, hence locally Lipschitz, and the comparison theorem for such fields makes the flow monotone. In a planar monotone flow each coordinate of a bounded solution is eventually monotone (\hyperlink{cite.smith1995}{Smith}, \hyperlink{cite.smith1995}{1995}, Ch.~3). Indeed, if at some time $t_0$ the field $T(v)-v$ is nonnegative in both coordinates, the constant $v(t_0)$ is a subsolution, so $v(t)\ge v(t_0)$ for $t\ge t_0$ and, by monotonicity of the flow, $v$ is nondecreasing from $t_0$ on; likewise with $\le$. If neither ever happens, the two components of the field have opposite strict signs for all $t$, and by continuity the signs do not change. So every trajectory converges to a rest point.
+
+\emph{The three sets.} $\Ef$ is the largest point of $I$ and is asymptotically stable, so its basin $B_f$ is open in $I$; if $x\in B_f$ and $y\ge x$, the trajectory from $y$ stays between the trajectory from $x$ and $\Ef$, so $y\in B_f$. A trajectory that converges to the origin enters the interior of $Z_0$ (Lemma~\ref{lem:collapse}), so the collapse set $B_0$ is open, and by the same comparison it is a lower set. Both sets are nonempty and $I$ is connected, so the set $M$ of forecasts converging to $E_u$ is nonempty and separates them. Near $E_u$ the map is smooth (Proposition~\ref{prop:saddle}), so every trajectory in $M$ ends on the local stable manifold of the saddle; hence $M$ consists of $E_u$ and at most two trajectories and has empty interior. If $x,y\in M$ had $x<y$ in both coordinates, every point of the open rectangle between them would converge to $E_u$ by comparison, and $M$ would have interior points.
+\end{proof}
+
+The convergence theorem in \hyperlink{cite.smith1995}{Smith} (\hyperlink{cite.smith1995}{1995}) is stated for $C^1$ vector fields; the argument above uses only the comparison theorem, which holds for locally Lipschitz fields that satisfy the Kamke condition. For constant gain the same conclusions would follow from planar monotone-map theory, which is stated for $C^1$ maps; the learning map is only piecewise $C^1$, a regularity gap we leave open.
+
+\begin{corollary}[Comparison principle]\label{cor:H}
+Take two policy paths with $\ib_t\ge\ib'_t$ for all $t$, starting from the same forecasts in $I$. Suppose that $\phi\le\phi_c$ at every intercept on the two paths (with $L_k$ evaluated at that intercept, so $\phi_c$ falls as the intercept rises), and that both paths stay in $I$ with the employment cap slack. Then forecasts satisfy $v_t\le v'_t$ for all $t$, under constant gain $\bar\gamma\le1$. Hence, among such paths, the set of hikes $(\Delta,N)$ that tip the economy is upward closed, and a temporary cut that keeps the path in $I$ cannot tip it.
+\end{corollary}
+
+A cut from $\Ef$ raises $T$ above $\Ef$ and so leaves $I$. With an employment cap the cap regime has $\partial T_c/\partial L^e<0$ and the system is not cooperative there, so for such cuts the statement ``cuts never tip'' is numerical, not proved.
+
+\subsection{Distance to the trap}
+
+\begin{proposition}[Benigno--Fornaro gap]\label{prop:S}
+From the Euler conditions at the two steady states, $(\gf/g^u)^{\sigma-1}=1+\ib$ and $L^u=(g^u/\gf)^{\sigma}$, so
+\[
+1-L^u=1-(1+\ib)^{-\sigma/(\sigma-1)}\approx\frac{\sigma\ib}{\sigma-1}.
+\]
+\end{proposition}
+
+The formula is one line from \hyperlink{cite.bf2018}{Benigno and Fornaro} (\hyperlink{cite.bf2018}{2018}); what we add is its reading. The distance between the two steady states depends only on the neutral nominal rate. A gap of 7.5\%, the size of the output gap in Benigno and Fornaro's calibrated unemployment steady state, corresponds in this baseline formula with $\sigma=2$ to $\ib\approx4.0\%$; their calibrated model is richer, so this is an illustration and not their number. When the learning map is monotone at the intercept $\ib+\Delta$ (Lemma~\ref{lem:mono}, with $L_k$ evaluated there), a hike of $\Delta$ for $N$ periods under constant gain moves forecasts weakly below the point $(1-\bar\gamma)^N\Ef+(1-(1-\bar\gamma)^N)T_{\ib+\Delta}(\Ef)$. If this point lies in $Z_0$, the economy collapses by Lemma~\ref{lem:collapse}. If it lies strictly below $E_u$ in both coordinates, the economy collapses under the ODE by Theorem~\ref{thm:G}. Under constant gain the same holds, under the hypotheses of that theorem, without a regularity assumption. Let $e_+$ be the eigenvector of $DT$ at $E_u$ for its largest eigenvalue $1+\lambda_+$; both its components are positive, because the off-diagonal entries $\alpha$ and $1/\Psi$ are. For small $\varepsilon>0$ the point $w=E_u-\varepsilon e_+$ has $T(w)-w=-\varepsilon\lambda_+e_++o(\varepsilon)$, which is negative in both coordinates, so $S(w)\le w$ for $S=(1-\bar\gamma)\mathrm{Id}+\bar\gamma T$. $S$ is order-preserving, so $S^n(w)$ decreases to a fixed point below $w$, which by the list of rest points in Theorem~\ref{thm:G} is the origin. Every forecast strictly below $E_u$ in both coordinates lies below such a $w$, and so collapses. Let $b=-\partial T/\partial\ib$ at $\Ef$ for an increase of the intercept (for a decrease the cap binds), with both components positive, and $K=\max_j(\Ef-E_u)_j/(\ib\,b_j)$. Since $\Ef-T_{\ib+\Delta}(\Ef)=b\Delta+o(\Delta)$ and $\Ef-E_u$ is first order in $\ib$, the tipping threshold is at most proportional to $\ib$ as $\ib\to0$ with $N$ and $\bar\gamma$ fixed:
+\begin{equation}
+\Delta^*(N)\le K\ib/(1-(1-\bar\gamma)^N)+o(\ib). \label{eq:propT}
+\end{equation}
+The bound is sufficient and not sharp. In calibration A the hike at which the comparison point falls below $E_u$ is 0.336, 0.148, 0.061 and 0.043 at $N=4,8,20,40$ and gain 0.05 (\texttt{round2\_more.py}), against computed thresholds of 0.280, 0.122, 0.042 and 0.023.
+
+Table~\ref{tab:baseline} reports computed thresholds. They are large: in the baseline, a quantitative claim that realistic tightening tips the economy is not supported.
+
+\begin{table}[t]
+\centering
+\caption{Baseline model, calibration A: per-period increase in the rule's intercept $\ib$ that tips the economy into collapse, held for $N$ periods (``none'': no hike up to 0.5 tips).}
+\label{tab:baseline}
+\begin{tabular}{llccccc}
+\toprule
+$\phi$ & gain & $N=1$ & $N=4$ & $N=8$ & $N=20$ & $N=40$\\
+\midrule
+1.0 & 0.02 & none & none & 0.373 & 0.123 & 0.054\\
+1.0 & 0.05 & none & 0.280 & 0.122 & 0.042 & 0.023\\
+1.0 & 0.10 & none & 0.120 & 0.053 & 0.023 & 0.015\\
+1.5 & 0.05 & none & 0.345 & 0.154 & 0.058 & 0.034\\
+3.0 & 0.05 & none & none & 0.255 & 0.109 & 0.070\\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Code: \texttt{hikes.py}. In a quarterly calibration with $\gf$ of 2\% a year, $\phi=1.5$ and $\bar\gamma=0.05$, the computed threshold for a 12-quarter hike is 8.7 to 10.4 times $\ib$ for $\ib$ between 0.2\% and 1.6\% a year (\texttt{scaling.py}). The hike at which the comparison point of the text falls below $E_u$ is 10.7 to 11.5 times $\ib$ for $\ib$ between 0.2\% and 1\% a year (\texttt{round2\_more.py}).}
+\end{table}
+
+\section{When is a stagnation trap learnable?}\label{sec:learnable}
+
+From now on $\psi$ is a general nondecreasing wage Phillips curve with $\psi(1)=\pw$, and $\sigma$ may be below one. Let $\ell=\ln L$ and $k=\sigma\ln\gf$. Steady states with $g>1$ are roots of
+\begin{equation}
+H(\ell)=\frac{\sigma-1}{\sigma}(k+\ell)-\ln\beta+\ln\psi(e^{\ell})-\ln(1+i(e^{\ell})), \label{eq:H}
+\end{equation}
+with $H(0)=0$ at full employment. On the ZLB stretch, $H(\ell)=-a(k+\ell)-\ln\beta+\ln\psi(e^\ell)$.
+
+\begin{theorem}[Root-sign alternation]\label{thm:K}
+Let $\psi$ be continuous, and differentiable at the steady states considered. At a ZLB steady state with $g>1$ and $L=e^{\ell}$, let $\nu=L\psi'/\psi$. Then $d\ln q/d\ell=H'(\ell)$ and
+\[
+DT-I=\begin{pmatrix}0& cH'/L\\ 1/\Psi & (cH'+\kappa g(1+\nu))/(\Psi L)-1\end{pmatrix},
+\]
+so $\det(DT-I)=-cH'(\ell)/(\Psi L)$. A ZLB steady state is E-stable if and only if $H'(\ell)<0$ and $cH'+\kappa g(1+\nu)<\Psi L$. If $H>0$ on $(\ell_1,0)$, where $\ell_1$ is the highest ZLB root, and all ZLB roots are simple, then numbering the ZLB roots from full employment downward, odd-numbered roots have $H'>0$ and even-numbered roots have $H'<0$; among the roots that are steady states ($g>1$ and $c>0$), the odd-numbered are saddles and the even-numbered are E-stable if and only if the trace condition holds.
+\end{theorem}
+\begin{proof}
+At the ZLB with $g>1$, $q^\sigma=\psi(L^e)^\sigma(X L^e)^{\sigma-1}/\beta$; differentiating and comparing with \eqref{eq:H} gives $d\ln q/d\ell=H'$. The Jacobian follows as in Proposition~\ref{prop:saddle}. $H$ changes sign at each simple root, which gives the alternation.
+\end{proof}
+
+\begin{corollary}\label{cor:K}
+(i) If $\sigma\ge1$ and $\psi'\ge0$ ($\sigma>1$, or $\sigma=1$ with $\psi'>0$), then $H'=(\sigma-1)/\sigma+\nu>0$ on the ZLB stretch: there is at most one ZLB steady state with $g>1$ and it is a saddle. Under Euler-equation learning, Benigno and Fornaro's own assumption $\sigma>1$, needed for their baseline trap (\hyperlink{cite.bf2018}{Benigno and Fornaro}, \hyperlink{cite.bf2018}{2018}, Appendix~C), is what rules out a learnable trap at the ZLB. (ii) A learnable trap requires $\sigma<1$ and $\nu(L_2)<(1-\sigma)/\sigma$ at the trap: wage growth that is insensitive to slack in deep slack. (iii) A ZLB steady state with $g=1$ has $q^\sigma=\psi(L^e)/\beta$ and $T_L=T_c/\Psi$, so $\det(DT-I)=-c\nu/(\sigma\Psi L)\le0$: it is never E-stable.
+\end{corollary}
+
+\begin{remark}
+The negative result in (i) is specific to Euler-equation learning. Under social learning, \hyperlink{cite.asgu2018}{Arifovic et~al.} (\hyperlink{cite.asgu2018}{2018}) find a learnable liquidity trap in a New Keynesian model.
+\end{remark}
+
+\subsection{Steady states without learning}
+
+\begin{theorem}[Stagnation steady states]\label{thm:Z3}
+For any wage Phillips curve $\psi$, every ZLB steady state with growth $g_s\ge1$ satisfies
+\begin{equation}
+\beta g_s^{1-\sigma}=\psi(L_s), \label{eq:Z3}
+\end{equation}
+including the no-growth corner $g_s=1$, where it reads $\psi=\beta$. Hence:
+\begin{enumerate}[label=(\roman*),nosep]
+\item every stagnation steady state with finite lifetime utility has falling nominal wages, $\psi(L_s)<1$;
+\item with a zero floor on nominal wage growth ($\psi\ge1$) there is no stagnation steady state with finite utility, for any $\sigma$: if $\sigma\ge1$ none exists, and if $\sigma<1$ any that exists has $\beta g_s^{1-\sigma}\ge1$;
+\item if $\sigma<1$, any stagnation steady state with $g_s>1$ and $L_s<1$ has $\psi(L_s)=\beta(\gf)^{1-\sigma}L_s^{a}<\gf/(1+r)$, and $\gf/(1+r)<1$ when $r>g$ at full employment.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+At $i=0$ the Euler equation in a steady state reads $1=\beta\psi^{-1}g^{1-\sigma}$, which is \eqref{eq:Z3}. For (ii) with $\sigma\ge1$, $\beta g^{1-\sigma}\le\beta<1\le\psi$. For (iii), with $g_s>1$ free entry holds with equality, so $H(\ell_s)=0$ on the ZLB stretch, which gives $\ln\psi(L_s)=(1-\sigma)\ln\gf+a\ell_s+\ln\beta$, and $\beta(\gf)^{1-\sigma}=\gf/(1+r)$.
+\end{proof}
+
+Attribution: \eqref{eq:Z3} is one line from the ZLB Euler equation. For $\sigma>1$ and a wage Phillips curve it is equation (4.39) of \hyperlink{cite.bf2018}{Benigno and Fornaro} (\hyperlink{cite.bf2018}{2018}), $g^u=(\beta/\psi(L^u))^{1/(\sigma-1)}$, and with constant wage inflation it gives their existence condition (3.30), $\pw<\beta$. Their Appendix~C shows that with constant wage inflation and $\sigma\le1$ no unemployment steady state exists next to a full-employment steady state with a positive rate. What is new here is the case $\sigma<1$ with a wage Phillips curve: the well-posedness reading in (i), the zero-floor conclusion in (ii), and (iii). Because steady states do not depend on how expectations are formed, Theorem~\ref{thm:Z3} holds under rational expectations, Euler-equation learning and infinite-horizon learning alike.
+
+\subsection{A sharp window}
+
+Let $\psi_m=e^{-d}=\inf\psi$, so $d$ is the fastest rate at which nominal wages may fall.
+
+\begin{theorem}[Necessary condition]\label{thm:Z}
+Under Euler-equation learning, a learnable ZLB stagnation trap exists only if $\sigma<1$ and $r-g<d$. If full employment is well posed ($r>g$), the window is
+\[
+0<r-g<d,\qquad\text{equivalently}\qquad \rho-d<(1-\sigma)\ln\gf<\rho,
+\]
+and the trap then has falling nominal wages and finite utility. With a zero wage floor ($d=0$) the window is empty.
+\end{theorem}
+\begin{proof}
+By Corollary~\ref{cor:K}(iii) a learnable trap has $g>1$, and then $\sigma\ge1$ is excluded by Corollary~\ref{cor:K}(ii). Let $\sigma<1$. A stagnation steady state has $L_s<1$ by definition. By Theorem~\ref{thm:Z3}(iii), $\psi_m\le\psi(L_s)=\beta(\gf)^{1-\sigma}L_s^{a}<\beta(\gf)^{1-\sigma}=\gf/(1+r)$, that is $e^{-d}<e^{-(r-g)}$, or $r-g<d$. The equivalent form of the window uses $r-g=\rho-(1-\sigma)\ln\gf$. With $r>g$, $\psi(L_s)<\gf/(1+r)<1$, so nominal wages fall, and $\beta g_s^{1-\sigma}=\psi(L_s)<1$ by \eqref{eq:Z3}, so utility is finite.
+\end{proof}
+
+\begin{remark}[Slack without the ZLB]\label{rem:offzlb}
+With a wage Phillips curve the model can also have steady states with slack and a positive policy rate. They are the roots of $H$ with $g>1$ and $c>0$ on the stretch where the rule is active, where $H'=\nu-a-\phi$ and $\det(DT-I)=-cH'/(\Psi L+\phi(c+\kappa g))$ (see the proof of Theorem~\ref{thm:Z2}). Where $\psi$ is flat the determinant is positive when $\phi>1-1/\sigma$, for any $\sigma$, and such a steady state can be E-stable, also with a zero floor on nominal wage growth. They can arise when the Phillips curve is steeper than the rule's response, $\nu>\phi+a$, over a range of employment. In a computed example with $\sigma=2$, $\beta=0.99$, $\gf=1.02$, $\phi=1.5$, $\ib=0.06$ and $\psi(L)=\max\{1,\pw\min(L/0.995,1)^8\}$, full employment is E-stable and so is a second steady state with $L=0.972$, growth of 0.56\% and a policy rate of 1.6\%; learning from a consumption forecast 1\% and an employment forecast 1.5\% below their full-employment values converges to it (\texttt{slack\_off\_zlb.py}). These are not stagnation steady states in the sense of this paper: the rate is positive there, so a cut is available and Proposition~\ref{prop:absorb} does not apply. Theorems~\ref{thm:K}--\ref{thm:Z2} and the statements on zero wage floors and on $\sigma$ concern steady states at the ZLB only.
+\end{remark}
+
+\begin{theorem}[Sufficiency]\label{thm:Z2}
+Let $\sigma<1$, $r-g<d<\rho$, and let $\psi$ be any nondecreasing Phillips curve equal to $\psi_m$ on a neighbourhood of
+\[
+L_2=\exp\Big(-\frac{\sigma}{1-\sigma}\ln\frac{\beta(\gf)^{1-\sigma}}{\psi_m}\Big),\qquad g_2=(\psi_m/\beta)^{1/(1-\sigma)}.
+\]
+Suppose $L_2<(1+\ib)^{-1/\phi}$ and $c_2\equiv\Psi L_2-\kappa(g_2-1)>0$. Then:
+\begin{enumerate}[label=(\roman*),nosep]
+\item $E_2=(c_2,L_2)$ is a steady state at the ZLB, with $g_2>1$ and $L_2<1$;
+\item under Euler-equation learning $E_2$ is E-stable if and only if $c_2>\sigma\kappa$;
+\item if also $\psi$ is continuous and $H'(0^-)<0$, there is at least one further steady state strictly between $E_2$ and full employment, and the highest of them is a saddle if it is a simple root of $H$;
+\item the growth loss is exactly $\ln\gf-\ln g_2=(d-(r-g))/(1-\sigma)$, and the employment gap is exactly $-\ln L_2=\sigma(\ln\gf-\ln g_2)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:teq}'s construction uses $\psi(L^e)$ only as a number, so it is unaffected by the shape of $\psi$. Near $\ell_2=\ln L_2$ both the ZLB and the floor bind, so $H(\ell)=-a(k+\ell)+\ln(\psi_m/\beta)$, an affine function with root $\ell_2$, slope $-a<0$ and $\nu=0$. Here $g_2>1$ because $\psi_m>\beta$ ($d<\rho$), and $L_2<1$ because $\psi_m<\beta(\gf)^{1-\sigma}$ ($r-g<d$). Theorem~\ref{thm:K} gives $\det=ac_2/(\Psi L_2)>0$ and $\operatorname{tr}=(\kappa g_2-ac_2)/(\Psi L_2)-1$, which is negative if and only if $c_2(1+a)>\kappa$, that is $c_2>\sigma\kappa$. For (iii), $H(0)=0$ with $H'(0^-)<0$ makes $H>0$ just below 0, while $H<0$ just above $\ell_2$; so $H$ has a root in between, and $H>0$ between the first root below 0 and 0, so $H'\ge0$ at that root, with $H'>0$ if the root is simple (that is, $\psi$ is differentiable there, the root is not at the kink of the rule, and $H'\ne0$). That steady state has $g>g_2>1$, and $c>0$ because $c=\Psi L-\kappa(\gf L^{1/\sigma}-1)$ is concave in $L$ along steady states and positive at $L_2$ and at 1. On the ZLB stretch $\det(DT-I)=-cH'/(\Psi L)$ by Theorem~\ref{thm:K}. On the stretch where the rule is active, repeating the computation of Proposition~\ref{prop:fe} with $\psi(L^e)$ and $L\ne1$ gives $\det(DT-I)=-cH'/(\Psi L+\phi(c+\kappa g))$. In both cases $H'>0$ gives a negative determinant, a saddle. For (iv), $\ln g_2=(\ln\psi_m-\ln\beta)/(1-\sigma)$ and $r-g=-(1-\sigma)\ln\gf-\ln\beta$.
+\end{proof}
+
+In the kinked family $\psi(L)=\max\{\psi_m,\pw\min(L,1)^n\}$ everything is in closed form: the saddle is at $|\ell_1|=\ln(1+\ib)/(n-a)$, full employment is E-stable if and only if $\phi>n-a$ and $\phi(2c^f+\kappa\gf)>c^f(n-a-1)+\kappa(1+n\gf)$ (the determinant is $\det(DT-I)=c^f(\phi-(n-a))/D$, and the second, trace, condition follows from the first whenever $c^f(n-a+1)\ge\kappa(1+a\gf)$, which holds in all parameter sets used here), and, given $r-g<d<\rho$ and $c_2>0$, the trap $E_2$ of Theorem~\ref{thm:Z2} exists if the floor is reached before $L_2$, $|\ell_2|>\ln(\pw/\psi_m)/n$, and $L_2$ lies below the kink of the rule. The curve has a kink at $L=1$. Forecasts satisfy $L^e\le1$, so at full employment its slope, and with it every Jacobian at $\Ef$ in this family, is taken from below; on the side where the employment cap binds, the one-sided Jacobian is stable, as in Section~\ref{sec:baseline}. Table~\ref{tab:example} reports a numerical example; the closed forms match the computed roots to 13 digits, and in a sweep of 100 parameter combinations a learnable trap appears only when $r-g<d$ and never with $d=0$ (\texttt{floor\_trap2.py}). A smooth $C^1$ Phillips curve that is flat below some $L_m>L_2$ gives the same trap, at the same $L_2$ and $g_2$, with $H'(\ell_2)=-a$. When $L_m<L_2$ the curve is not at its floor at $L_2$ and Theorem~\ref{thm:Z2} does not apply; in the two cases computed there is no trap (\texttt{round4.py}).
+
+\begin{table}[t]
+\centering
+\caption{A learnable trap (set A, which is not calibration A of Section~\ref{sec:baseline}: $\sigma=0.5$, $\beta=0.98$, $\gf=1.03$, $\ib=0.02$, $d=0.012$, $n=6$, $\phi=8$). Here $r-g=0.0054$, so full employment is well posed.}
+\label{tab:example}
+\begin{tabular}{lcccc}
+\toprule
+Steady state & $L$ & Growth & Eigenvalues of $DT-I$ & Status\\
+\midrule
+Full employment $\Ef$ & 1.0000 & 1.0300 & $-0.51$, $-0.45$ & E-stable\\
+Saddle $E_1$ & 0.9960 & 1.0219 & $-0.62$, $7.99$ & E-unstable\\
+Trap $E_2$ & 0.9934 & 1.0165 & $-0.75\pm0.65i$ & E-stable\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A remark on a tempting shortcut. With a zero wage floor and no other change, a trap on the ZLB stretch would exist if and only if $r<g$ (exactly, $\ln(\gf/(1+r))>a\ln\pw/n$, which tends to $r<g$ as $n\to\infty$). But $r<g$ is exactly the condition under which full-employment utility is infinite, and the trap would sit on the boundary $\beta g_2^{1-\sigma}=1$. Theorem~\ref{thm:Z} shows that this is not an accident. The condition $r-g<d$ in fact holds for every ZLB steady state with $\sigma<1$, $g>1$ and $L<1$, learnable or not; what learnability adds is that $\sigma<1$ is needed at all.
+
+\section{Monetary policy and the learnable trap}\label{sec:policy}
+
+\begin{proposition}[The trap is absorbing]\label{prop:absorb}
+Let $E_2$ be E-stable and lie strictly inside the ZLB region. For any path of the rule's intercept with $\ib'_t\le\ib$, a neighbourhood of $E_2$ inside its basin continues to converge to $E_2$.
+\end{proposition}
+\begin{proof}
+Since $L_2$ is strictly below the kink of the rule, there is a neighbourhood $U$ of $E_2$ that is forward invariant under learning with intercept $\ib$ (under the E-stability ODE, and under constant gain when $|1+\bar\gamma\mu|<1$ for both eigenvalues $\mu$ of $DT-I$ at $E_2$, which holds in the three parameter sets below for every gain up to one) and on which the realized $L$ is below the kink. For $\ib'\le\ib$ that same $L$ satisfies $(1+\ib')L^\phi\le1$, so it is the temporary equilibrium with intercept $\ib'$ as well (Lemma~\ref{lem:teq}), and $T$ on $U$ does not depend on $\ib'$. Paths that start in $U$ are therefore the same for every such path of intercepts.
+\end{proof}
+
+The proposition is local: it covers forecasts that have settled near $E_2$, and cuts of the rule's intercept. Numerically, starting from the trap in set A of Table~\ref{tab:example} and cutting the rate to zero for 60 periods leaves the economy in the trap (\texttt{floor\_sim2.py}). So once a tightening has carried expectations to the trap, the growth loss is permanent: no later cut reverses it.
+
+\begin{proposition}[Holding the rate destabilizes full employment]\label{prop:P}
+Suppose the central bank holds the rate fixed instead of following the rule. In the kinked family, at $\Ef$ the learning map then has $\det(DT-I)=-c^f(n-a)/\Psi<0$ (slope of $\psi$ taken from below), so full employment is a saddle whenever $n>a$, a condition that holds whenever the saddle $E_1$ exists.
+\end{proposition}
+
+This is the instability of interest-rate pegs under learning shown by \hyperlink{cite.howitt1992}{Howitt} (\hyperlink{cite.howitt1992}{1992}), and for a peg at a higher rate by \hyperlink{cite.evansmcgough2018}{Evans and McGough} (\hyperlink{cite.evansmcgough2018}{2018}), carried into this model: holding the rate fixed removes the $\phi$ response that makes full employment E-stable. In set A the unstable eigenvalue is $\lambda=7.99$, and the analytic determinant $-4.9284$ matches finite differences.
+
+\subsection{Separating the basin from the held hike}
+
+Hold the rate at $\ib+\Delta$ for $N$ periods, then return to the rule. While the rate is held, let $J_P=DT_P-I$ at $\Ef$, with eigenvalues $\lambda>0>\mu$, right eigenvectors $e_u,e_s$, left eigenvectors $w_u,w_s$ normalized so that $w\cdot e=1$, and $0\le1+\bar\gamma\mu<1$. Let $b=\partial T_P/\partial i$ at $\Ef$. Let $r_B$ be the basin radius of $\Ef$ under the rule (the largest $r$ such that every forecast within $r$ of $\Ef$ returns to $\Ef$), and $r_u\ge r_B$ the distance from $\Ef$ to the basin boundary along the direction in which the hold pushes. Distances and the norm $\|\cdot\|$ below are in one fixed norm; in the computations it is the Euclidean norm of the relative deviations $(c^e/c^f-1,\ L^e-1)$.
+
+\begin{proposition}[Separation]\label{prop:Q}
+For the linearized hold dynamics $x_{t+1}=(I+\bar\gamma J_P)x_t+\bar\gamma b\Delta$, $x_0=0$,
+\[
+x_N=\Delta\Big[(w_u\cdot b)\frac{(1+\bar\gamma\lambda)^N-1}{\lambda}e_u+(w_s\cdot b)\frac{1-(1+\bar\gamma\mu)^N}{-\mu}e_s\Big].
+\]
+With $K_u=|w_u\cdot b|\,\|e_u\|$ and $K_s=|w_s\cdot b|\,\|e_s\|/|\mu|$:
+\begin{enumerate}[label=(\roman*),nosep]
+\item tipping requires $\|x_N\|\ge r_B$, so $\Delta^*(N)\ge r_B\lambda/\big(K_u((1+\bar\gamma\lambda)^N-1)+\lambda K_s\big)$;
+\item if the trap's basin contains a tube of radius $\eta>0$ around the hold direction at distances between $r_u$ and $r_u+\varepsilon_0$, then for every $\varepsilon\in(0,\varepsilon_0)$ and $N$ large enough that $K_s\Delta\le\eta$ at $\Delta=(r_u+\varepsilon)\lambda/\big(K_u((1+\bar\gamma\lambda)^N-1)\big)$, $\Delta^*(N)$ is at most this $\Delta$.
+\end{enumerate}
+Hence, for the linearized dynamics and when the tube condition of (ii) holds, $\Delta^*(N)K_u((1+\bar\gamma\lambda)^N-1)/\lambda$ lies between $r_B$ and $r_u$ up to terms that vanish as $N\to\infty$.
+\end{proposition}
+\begin{proof}
+Diagonalize $I+\bar\gamma J_P$ and sum the geometric series in each eigendirection. The unstable component of $x_N$ has norm $\Delta K_u((1+\bar\gamma\lambda)^N-1)/\lambda$ and the stable component has norm at most $\Delta K_s$, because $0\le(1+\bar\gamma\mu)^N<1$. Part (i) uses that the ball of radius $r_B$ lies in the basin of $\Ef$, so a tipping hike needs $\|x_N\|\ge r_B$. In part (ii) the stated $\Delta$ puts the unstable component at distance $r_u+\varepsilon$ along the hold direction and the stable component within $\eta$ of it, inside the tube.
+\end{proof}
+
+The basin radius is a property of the rule regime and does not depend on $N$, while the hold threshold falls geometrically in $N$. The nonlinear model equals this linear system plus terms of order $\|x\|^2+|\Delta|\|x\|+\Delta^2$, so the bounds hold to leading order as $r_B\to0$; we do not have a global version. Numerically, the scaled threshold $\Delta^*(N)((1+\bar\gamma\lambda)^N-1)/\lambda$ is constant in $N$ to within 1.5\% for $N\ge8$ at $\bar\gamma=0.05$, and equals 0.64 to 0.66 times $r_B$ in the three parameter sets below (Figure~\ref{fig:sep}). Part (i) puts it at no less than $r_B/K_u$ to leading order for large $N$, and $1/K_u$ is 0.58 to 0.62 in the three sets (\texttt{set\_checks.py}). Part (ii) puts it at no more than $r_u/K_u$ to leading order. With $r_u$ of 0.43\%, 1.68\% and 2.47\% (\texttt{round5.py}, by bisection along the hold direction), the computed constants are about 1\% above that bound in set A and 2.5\% to 4\% above it in set V, which is the size of the neglected second-order terms.
+
+The basin cannot contain the saddle $E_1$, so $r_B$ is at most the distance from $\Ef$ to $E_1$; in the three sets the computed radius is 0.2\% to 0.5\% below that distance (Table~\ref{tab:sets}). In the kinked family that distance is close to the employment gap $1-L_1\approx\ln(1+\ib)/(n-a)$, since the consumption gap between the two steady states is small in sets A and W, while $\lambda$ increases with $n$. A wide basin therefore needs a high neutral nominal rate, or a flat Phillips curve above the floor, which slows the decay.
+
+\begin{table}[t]
+\centering
+\caption{Three parameter sets ($\beta=0.98$; all satisfy $0<r-g<d<\rho$ and $\phi>n-a$). Gaps are employment gaps, $1-L$. Growth in the trap is $(\rho-d)/(1-\sigma)$ in logs; sets W and V put $d$ just below $\rho=0.0202$, which is why it is near zero there. In set W, $r-g=0.0006$.}
+\label{tab:sets}
+\begin{tabular}{lcccccccccc}
+\toprule
+Set & $\sigma$ & $\gf$ & $\ib$ & $d$ & $n$ & $\phi$ & Gap at $E_1$ & Gap at trap & Trap growth & $\lambda$\\
+\midrule
+A & 0.5 & 1.03 & 0.02 & 0.012 & 6 & 8 & 0.40\% & 0.66\% & 1.65\% & 7.99\\
+W & 0.5 & 1.04 & 0.08 & 0.020 & 6 & 8 & 1.53\% & 1.92\% & 0.04\% & 7.98\\
+V & 0.7 & 1.04 & 0.06 & 0.020 & 3 & 5.43 & 2.24\% & 2.66\% & 0.07\% & 4.10\\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Basin radii $r_B$: A 0.39\%, W 1.52\%, V 2.34\% (\texttt{basin\_radius.py}). Distance from $\Ef$ to the saddle $E_1$: 0.395\%, 1.528\%, 2.345\% (\texttt{set\_checks.py}). $r_B$ is the smallest shock to the forecasts, in the Euclidean norm of relative deviations, after which learning at gain 0.05 does not return to full employment. It is found by scanning outward along a fine set of directions, so it is an upper estimate of the true radius. Other columns: \texttt{round5.py}.}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Held-hike threshold $\Delta^*$ (points above neutral, rate held for $N$ periods, gain 0.05).}
+\label{tab:hold}
+\begin{tabular}{lcccccc}
+\toprule
+Set & $N=4$ & $N=8$ & $N=12$ & $N=16$ & $N=20$ & Scaled constant ($N=8$--20)\\
+\midrule
+A & 0.72 & 0.15 & 0.037 & 0.0095 & 0.0025 & 0.254--0.255\\
+W & 2.71 & 0.57 & 0.14 & 0.037 & 0.0095 & 0.979--0.984\\
+V & 5.93 & 1.85 & 0.75 & 0.33 & 0.15 & 1.529--1.550\\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize At gain 0.02 the thresholds are larger (W: 1.54 at $N=12$, 0.42 at $N=20$; V: 4.13 at $N=12$, 1.66 at $N=20$) and follow the same law less closely: the scaled constant varies by up to 6\% over $N=8$--20.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\textwidth]{fig_separation.png}
+\caption{Held-hike threshold against hold length (gain 0.05, log scale). Markers are computed thresholds; lines are $K\lambda/((1+\bar\gamma\lambda)^N-1)$ with $K$ fitted at $N=12$. Code: \texttt{fig\_separation.py}.}
+\label{fig:sep}
+\end{figure}
+
+\paragraph{Reading.} In set W the economy returned to full employment after every expectation shock smaller than 1.5\% that we tried (1,800 shocks on 360 directions, \texttt{basin\_radius.py}). Yet holding the rate 0.14 points above neutral for 12 periods (0.57 points for 8) sends it into a trap with essentially zero growth instead of 4\%, and no later cut reverses that. In set V the computed basin radius is 2.3\%, and a hold of 0.33 points for 16 periods tips the economy. So the held hike has causal content: shocks to expectations smaller than $r_B$ do not tip the economy by themselves, while a hike of a few tenths of a point does once it is held. Holding a \emph{cut} of the same size for the same length returns the economy to full employment in every case tested: holding in either direction destabilizes full employment, but only the downside lands in an absorbing trap. While a cut is held the employment cap is not imposed, and employment rises above one during the hold: by 0.2\% in set W at $N=12$ and by 0.7\% in set V at $N=16$, and by up to 10\% for the large cuts at $N=4$ (\texttt{cut\_hold\_employment.py}).
+
+\paragraph{Intercept shifts versus the realized rate.} If instead the central bank raises the rule's intercept $\ib$ and keeps following the rule, the aggressive response to slack offsets most of the hike: in set A a one-point rise in $\ib$ raises the realized rate by only 0.08 points on impact. Tipping by intercept shifts then needs about 6 points held for 12 periods at gain 0.05 (\texttt{floor\_sim2.py}, \texttt{round4c.py}). The danger is in holding the realized rate, not in shifting the rule.
+
+\section{Limits}\label{sec:limits}
+
+\begin{itemize}[nosep]
+\item \textbf{Learning scheme.} All E-stability results use steady-state Euler-equation learning. Theorem~\ref{thm:Z3} is learning-free, but the requirement $\sigma<1$ for learnability, Theorem~\ref{thm:Z2}(ii) and Proposition~\ref{prop:P} are not. Infinite-horizon E-stability (\hyperlink{cite.preston2005}{Preston}, \hyperlink{cite.preston2005}{2005}) is not derived; \hyperlink{cite.beh2014}{Benhabib et~al.} (\hyperlink{cite.beh2014}{2014}) study liquidity-trap dynamics under infinite-horizon learning in a model without endogenous growth. \hyperlink{cite.asgu2018}{Arifovic et~al.} (\hyperlink{cite.asgu2018}{2018}) show that other learning schemes can change learnability.
+\item \textbf{High neutral rate.} Wide basins need a high neutral nominal rate: 8\% in set W and 6\% in set V. At 2\% (set A) the basin is 0.4\%, and almost any pessimistic shock tips the economy without a hike, so the held hike adds little causal content there.
+\item \textbf{Separation is local.} Proposition~\ref{prop:Q} is proved for the linearized hold dynamics. For the nonlinear model it is a leading-order result, checked numerically in three parameter sets of one family.
+\item \textbf{Growth traps.} The learnable traps are shallow in employment (gaps of 0.7\% to 2.7\% in the three sets); they are growth traps, not mass-unemployment traps.
+\item \textbf{Assumptions.} A learnable trap at the ZLB needs an elasticity of intertemporal substitution above one and wages that can fall at a rate exceeding $r-g$; steady states with slack and a positive policy rate are a different matter (Remark~\ref{rem:offzlb}). For full employment to be E-stable next to it, the kinked family also needs an aggressive rule ($\phi>n-a$). The Benigno--Fornaro baseline ($\sigma>1$) has no learnable trap.
+\item \textbf{Trap growth.} Growth in the trap is near zero in sets W and V because $d$ is set just below $\rho$; in set A it is 1.65\%. In set W full-employment utility is finite by a small margin ($r-g=0.0006$).
+\item \textbf{Basin radii are computed.} The radii in Table~\ref{tab:sets} are minima over a finite set of directions and shock sizes, so they are upper estimates. In some directions tipping is not monotone in the size of the shock, which is why each direction is scanned outward.
+\item \textbf{The employment cap.} Full employment lies on a kink of the learning map. E-stability there refers to the one-sided Jacobians; local stability of the kinked map is seen in the simulations and is not proved. The held cuts are computed without the cap.
+\item \textbf{Period length.} With growth of 3--4\% per period and $\beta=0.98$, a period in sets A, W and V reads as a year, so the holds of 8 to 16 periods in Table~\ref{tab:hold} are long.
+\item \textbf{Regularity and scope.} Global convergence under constant gain (Theorem~\ref{thm:G}) relies on monotone-map theory stated for $C^1$ maps. The calibrated version of Benigno and Fornaro, with idiosyncratic risk, a wage Phillips curve and rents from innovation that last several periods, is not analysed.
+\end{itemize}
+
+\section{Conclusion}
+
+Under adaptive learning, Benigno and Fornaro's stagnation trap is a tipping point, not a resting place. A learnable growth trap at the ZLB requires an elasticity of intertemporal substitution above one and wages that can fall faster than the gap between the real rate and growth, so a zero wage floor rules it out next to a well-posed full employment. When wages can fall that fast but more slowly than the rate of time preference, the Phillips curve is at its floor around the trap and the ZLB binds there, one exists under a simple condition on consumption. It is then absorbing for monetary policy once expectations have settled near it, and a central bank that holds the rate above neutral suspends the stabilizing response that keeps expectations near full employment. In the linearized dynamics of the hold, and in the computed examples, the hike needed to tip the economy then falls geometrically with the length of the hold, while the economy's resilience to ordinary expectation shocks stays the same. In economies with a high neutral rate this separation is wide, and in the computed examples a small hike held for 12 to 16 periods lowers growth permanently; at low neutral rates the economy is fragile with or without a hike. Establishing the results under infinite-horizon learning, and finding whether the separation survives at realistic neutral rates, are the natural next steps.
+
+\section{How this work was carried out}\label{sec:ai}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Every statement and every proof was derived again in two separate AI-assisted readings, and the text as changed after them was read a third time, which led to further changes; those changes were then checked once more. The readings found no main result false, and they led to these changes against the first draft. Lemma~\ref{lem:teq} is proved for every $\sigma>0$; the draft proved it for $\sigma>1$. Theorem~\ref{thm:G} states all its hypotheses and has a full proof for the E-stability ODE. In the kinked family the condition for full employment to be E-stable has a trace condition next to $\phi>n-a$. Theorem~\ref{thm:Z} needs no assumption on the sign of $H$, and Theorem~\ref{thm:Z2}(iii) no longer places the intermediate steady state at the ZLB. The bound on the basin radius is the distance to the saddle, and the basin radius of set A in Table~\ref{tab:sets} was corrected from 0.43\% to 0.39\% (and that of set W from 1.53\% to 1.52\%) after a search over more directions; no conclusion changes. Summary statements were narrowed, so that the window, the sufficiency result and the absorbing property carry their conditions. A stagnation steady state is now defined as one at the ZLB, with a remark on steady states with slack off the ZLB (Remark~\ref{rem:offzlb}). The descriptions of several cited papers were corrected.
+
+The lemmas, propositions, theorems and corollaries are proved under their stated assumptions, with these qualifications. The proof of Lemma~\ref{lem:mono} is described and not written out. Theorem~\ref{thm:G} is for the E-stability ODE; its version for constant gain is open. The bound \eqref{eq:propT} is a first-order bound. Proposition~\ref{prop:Q} is for the linearized hold dynamics. The following are computed and not proved: every table and figure; the basin radii; the held-hike thresholds, and that held cuts return the economy to full employment; the geometric law in the nonlinear model; local stability of full employment at the kink made by the employment cap; the numbers on shifts of the rule's intercept; the grid checks of monotonicity; the sweep of 100 parameter combinations; the two smooth-curve cases without a trap; the distance $r_u$; and the example of Remark~\ref{rem:offzlb}. The programs were run again on another occasion and reproduce the numbers in the text; two slow programs, \texttt{hikes.py} and \texttt{learnable\_sim.py}, were stopped before their last part, which gives no number in the text.
+
+\textbf{Limits:} Section~\ref{sec:limits} lists them: the learning scheme, the high neutral rate that wide basins need, the local nature of the separation result, the shallow employment gap of the traps, the assumptions behind a learnable trap, growth in the trap, the numerical basin radii, the kink at full employment, the length of a period, and the gap in regularity under constant gain.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs (Python~3 with NumPy, SciPy and Matplotlib) and their saved outputs are at \url{https://github.com/tatashbar/stagnation-traps-adaptive-learning}. \texttt{model.py} holds the temporary equilibrium and the learning map of the baseline model, and \texttt{floor\_trap2.py} the kinked family. Propositions~\ref{prop:saddle} and~\ref{prop:fe}: \texttt{check1.py}. Figure~\ref{fig:phase}: \texttt{basins.py}, \texttt{fig.py}, \texttt{hikes.py}. Lemma~\ref{lem:mono} and calibration B: \texttt{round2\_checks.py}, \texttt{calib2.py}. Table~\ref{tab:baseline}: \texttt{hikes.py}, and for its note \texttt{scaling.py} and \texttt{round2\_more.py}. Table~\ref{tab:example} and the sweep: \texttt{floor\_trap2.py}. Smooth Phillips curves: \texttt{round4.py}. Remark~\ref{rem:offzlb}: \texttt{slack\_off\_zlb.py}. Tables~\ref{tab:sets} and~\ref{tab:hold}: \texttt{round5.py}, with the basin radii from \texttt{basin\_radius.py}. The window, the distance to the saddle, the determinant while the rate is held and the constants of Proposition~\ref{prop:Q}: \texttt{set\_checks.py}. Held cuts: \texttt{round5.py}, \texttt{cut\_hold\_employment.py}. Shifts of the intercept and the cut from the trap: \texttt{floor\_sim2.py}, \texttt{round4c.py}. Figure~\ref{fig:sep}: \texttt{fig\_separation.py}. The file \texttt{outputs/README.md} in the repository gives the command behind each saved output.\par}
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{acgm2019}
+Diego Anzoategui, Diego Comin, Mark Gertler, and Joseba Martinez.
+\newblock Endogenous technology adoption and {R\&D} as sources of business
+  cycle persistence.
+\newblock \emph{American Economic Journal: Macroeconomics}, 11\penalty0
+  (3):\penalty0 67--110, 2019.
+
+\bibitem{aoki}
+Masaru Aoki.
+\newblock Secular stagnation as a learning trap: Endogenous drift in a {N}ew
+  {K}eynesian model with adaptive learning.
+\newblock SSRN Working Paper 7250518, version of 8 August 2026.
+
+\bibitem{asgu2018}
+Jasmina Arifovic, Stephanie Schmitt-Groh{\'e}, and Mart{\'i}n Uribe.
+\newblock Learning to live in a liquidity trap.
+\newblock \emph{Journal of Economic Dynamics and Control}, 89:\penalty0
+  120--136, 2018.
+
+\bibitem{beh2014}
+Jess Benhabib, George~W. Evans, and Seppo Honkapohja.
+\newblock Liquidity traps and expectation dynamics: Fiscal stimulus or fiscal
+  austerity?
+\newblock \emph{Journal of Economic Dynamics and Control}, 45:\penalty0
+  220--238, 2014.
+
+\bibitem{bsu2001}
+Jess Benhabib, Stephanie Schmitt-Groh{\'e}, and Mart{\'i}n Uribe.
+\newblock The perils of {T}aylor rules.
+\newblock \emph{Journal of Economic Theory}, 96\penalty0 (1--2):\penalty0
+  40--69, 2001.
+
+\bibitem{bf2018}
+Gianluca Benigno and Luca Fornaro.
+\newblock Stagnation traps.
+\newblock \emph{Review of Economic Studies}, 85\penalty0 (3):\penalty0
+  1425--1470, 2018.
+
+\bibitem{bkm2019}
+Francesco Bianchi, Howard Kung, and Gonzalo Morales.
+\newblock Growth, slowdowns, and recoveries.
+\newblock \emph{Journal of Monetary Economics}, 101:\penalty0 47--63, 2019.
+
+\bibitem{blanchardsummers1986}
+Olivier~J. Blanchard and Lawrence~H. Summers.
+\newblock Hysteresis and the {E}uropean unemployment problem.
+\newblock In Stanley Fischer, editor, \emph{NBER Macroeconomics Annual 1986},
+  pages 15--78. MIT Press, 1986.
+
+\bibitem{bullardmitra2002}
+James Bullard and Kaushik Mitra.
+\newblock Learning about monetary policy rules.
+\newblock \emph{Journal of Monetary Economics}, 49\penalty0 (6):\penalty0
+  1105--1129, 2002.
+
+\bibitem{cerrasaxena2008}
+Valerie Cerra and Sweta~Chaman Saxena.
+\newblock Growth dynamics: The myth of economic recovery.
+\newblock \emph{American Economic Review}, 98\penalty0 (1):\penalty0 439--457,
+  2008.
+
+\bibitem{cubabordasingh2024}
+Pablo Cuba-Borda and Sanjay~R. Singh.
+\newblock Understanding persistent {ZLB}: Theory and assessment.
+\newblock \emph{American Economic Journal: Macroeconomics}, 16\penalty0 (3):\penalty0
+  389--416, 2024.
+
+\bibitem{em2014}
+Gauti~B. Eggertsson and Neil~R. Mehrotra.
+\newblock A model of secular stagnation.
+\newblock NBER Working Paper 20574, National Bureau of Economic Research, 2014.
+
+\bibitem{emr2019}
+Gauti~B. Eggertsson, Neil~R. Mehrotra, and Jacob~A. Robbins.
+\newblock A model of secular stagnation: Theory and quantitative evaluation.
+\newblock \emph{American Economic Journal: Macroeconomics}, 11\penalty0
+  (1):\penalty0 1--48, 2019.
+
+\bibitem{eh2001}
+George~W. Evans and Seppo Honkapohja.
+\newblock \emph{Learning and Expectations in Macroeconomics}.
+\newblock Princeton University Press, Princeton, NJ, 2001.
+
+\bibitem{egh2008}
+George~W. Evans, Eran Guse, and Seppo Honkapohja.
+\newblock Liquidity traps, learning and stagnation.
+\newblock \emph{European Economic Review}, 52\penalty0 (8):\penalty0
+  1438--1463, 2008.
+
+\bibitem{ehm2022}
+George~W. Evans, Seppo Honkapohja, and Kaushik Mitra.
+\newblock Expectations, stagnation, and fiscal policy: A nonlinear analysis.
+\newblock \emph{International Economic Review}, 63\penalty0 (3):\penalty0
+  1397--1425, 2022.
+
+\bibitem{evansmcgough2018}
+George~W. Evans and Bruce McGough.
+\newblock Interest-rate pegs in {N}ew {K}eynesian models.
+\newblock \emph{Journal of Money, Credit and Banking}, 50\penalty0 (5):\penalty0
+  939--965, 2018.
+
+\bibitem{fatas2000}
+Antonio Fat{\'a}s.
+\newblock Do business cycles cast long shadows? {S}hort-run persistence and
+  economic growth.
+\newblock \emph{Journal of Economic Growth}, 5\penalty0 (2):\penalty0 147--162,
+  2000.
+
+\bibitem{gargasingh2021}
+Vaishali Garga and Sanjay~R. Singh.
+\newblock Output hysteresis and optimal monetary policy.
+\newblock \emph{Journal of Monetary Economics}, 117:\penalty0 871--886, 2021.
+
+\bibitem{gibbs2018}
+Christopher~G. Gibbs.
+\newblock Learning to believe in secular stagnation.
+\newblock \emph{Economics Letters}, 163:\penalty0 50--54, 2018.
+
+\bibitem{howitt1992}
+Peter Howitt.
+\newblock Interest rate control and nonconvergence to rational expectations.
+\newblock \emph{Journal of Political Economy}, 100\penalty0 (4):\penalty0
+  776--800, 1992.
+
+\bibitem{jst2020}
+{\`O}scar Jord{\`a}, Sanjay~R. Singh, and Alan~M. Taylor.
+\newblock The long-run effects of monetary policy.
+\newblock \emph{Review of Economics and Statistics}, 108\penalty0 (5):\penalty0
+  1377--1397, 2026.
+
+\bibitem{marcetsargent1989}
+Albert Marcet and Thomas~J. Sargent.
+\newblock Convergence of least squares learning mechanisms in self-referential
+  linear stochastic models.
+\newblock \emph{Journal of Economic Theory}, 48\penalty0 (2):\penalty0
+  337--368, 1989.
+
+\bibitem{mccallum2007}
+Bennett~T. McCallum.
+\newblock E-stability vis-a-vis determinacy results for a broad class of linear
+  rational expectations models.
+\newblock \emph{Journal of Economic Dynamics and Control}, 31\penalty0
+  (4):\penalty0 1376--1391, 2007.
+
+\bibitem{mertensravn2014}
+Karel R. S.~M. Mertens and Morten~O. Ravn.
+\newblock Fiscal policy in an expectations-driven liquidity trap.
+\newblock \emph{Review of Economic Studies}, 81\penalty0 (4):\penalty0
+  1637--1667, 2014.
+
+\bibitem{preston2005}
+Bruce Preston.
+\newblock Learning about monetary policy rules when long-horizon expectations
+  matter.
+\newblock \emph{International Journal of Central Banking}, 1\penalty0
+  (2):\penalty0 81--126, 2005.
+
+\bibitem{sgu2016}
+Stephanie Schmitt-Groh{\'e} and Mart{\'i}n Uribe.
+\newblock Downward nominal wage rigidity, currency pegs, and involuntary
+  unemployment.
+\newblock \emph{Journal of Political Economy}, 124\penalty0 (5):\penalty0
+  1466--1514, 2016.
+
+\bibitem{sgu2017}
+Stephanie Schmitt-Groh{\'e} and Mart{\'i}n Uribe.
+\newblock Liquidity traps and jobless recoveries.
+\newblock \emph{American Economic Journal: Macroeconomics}, 9\penalty0
+  (1):\penalty0 165--204, 2017.
+
+\bibitem{smith1995}
+Hal~L. Smith.
+\newblock \emph{Monotone Dynamical Systems: An Introduction to the Theory of
+  Competitive and Cooperative Systems}, volume~41 of \emph{Mathematical Surveys
+  and Monographs}.
+\newblock American Mathematical Society, Providence, RI, 1995.
+
+\bibitem{summers2014}
+Lawrence~H. Summers.
+\newblock {U.S.} economic prospects: Secular stagnation, hysteresis, and the
+  zero lower bound.
+\newblock \emph{Business Economics}, 49\penalty0 (2):\penalty0 65--73, 2014.
+
+\end{thebibliography}
+
+\end{document}

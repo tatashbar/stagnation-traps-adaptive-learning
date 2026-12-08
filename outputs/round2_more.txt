@@ -1,0 +1,8 @@
+$ python round2_more.py
+[0.05, 0.5] -> after 2e5 steps [0.2441  0.97744] dist to E_2 4.365308836926096e-15 g 1.001031541189766
+[0.1, 0.6] -> after 2e5 steps [0.2441  0.97744] dist to E_2 4.365308836926096e-15 g 1.001031541189766
+[0.05, 0.9] -> after 2e5 steps [0.2441  0.97744] dist to E_2 4.365308836926096e-15 g 1.001031541189766
+calib A, gain .05: proved sufficient D (N=4,8,20,40): [0.3364, 0.1479, 0.0613, 0.0433]  (numerical D*: 0.280 0.122 0.042 0.023)
+quarterly ibar=0.0005: proved sufficient D(N=12,gain .05) = 2.14pp/yr;  ratio to ibar 10.68
+quarterly ibar=0.001: proved sufficient D(N=12,gain .05) = 4.29pp/yr;  ratio to ibar 10.72
+quarterly ibar=0.0025: proved sufficient D(N=12,gain .05) = 11.51pp/yr;  ratio to ibar 11.51

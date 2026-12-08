@@ -1,0 +1,5 @@
+$ python scaling.py
+ibar=0.0005 (0.2% a year): stagnation gap 1-Lu=0.0010 (closed form 0.0010); g0.02_N4: 13.60pp/yr; g0.02_N8: 6.01pp/yr; g0.02_N12: 4.07pp/yr; g0.05_N4: 4.81pp/yr; g0.05_N8: 2.50pp/yr; g0.05_N12: 1.74pp/yr
+ibar=0.0010 (0.4% a year): stagnation gap 1-Lu=0.0020 (closed form 0.0020); g0.02_N4: 29.89pp/yr; g0.02_N8: 13.90pp/yr; g0.02_N12: 8.77pp/yr; g0.05_N4: 10.72pp/yr; g0.05_N8: 5.03pp/yr; g0.05_N12: 3.49pp/yr
+ibar=0.0025 (1.0% a year): stagnation gap 1-Lu=0.0050 (closed form 0.0050); g0.02_N4: infpp/yr; g0.02_N8: 39.11pp/yr; g0.02_N12: 25.38pp/yr; g0.05_N4: 30.57pp/yr; g0.05_N8: 14.72pp/yr; g0.05_N12: 9.65pp/yr
+ibar=0.0040 (1.6% a year): stagnation gap 1-Lu=0.0080 (closed form 0.0080); g0.02_N4: infpp/yr; g0.02_N8: 66.30pp/yr; g0.02_N12: 42.86pp/yr; g0.05_N4: 51.65pp/yr; g0.05_N8: 25.04pp/yr; g0.05_N12: 16.69pp/yr

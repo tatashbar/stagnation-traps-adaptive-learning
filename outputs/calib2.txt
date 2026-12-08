@@ -1,0 +1,11 @@
+$ python calib2.py
+{'chi': 22.13569, 'Psi': 0.5694, 'kap': 0.08214, 'gf': 1.05, 'ibar': 0.03971, 'cf': 0.56529, 'gu': 1.0099, 'Lu': 0.92508, 'cu': 0.52592, 'Lkink': 0.97437}
+A2(28) phi> 0.9523809523809523  A2(29) gf< 1.55  cu>0 True
+stagnation eig [ 0.55547 -0.89876]
+full-emp eig (interior) [-0.40314 -0.90658]
+critical c^e at L^e=1: 0.5031199038148993  = fall of 0.10997703764587607 from c^f
+critical L^e at c^e=c^f: 9.313225746154785e-10
+1 inf
+4 inf
+8 inf
+N 20 D* 0.3374

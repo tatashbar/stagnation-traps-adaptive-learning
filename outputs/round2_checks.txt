@@ -1,0 +1,9 @@
+$ python round2_checks.py
+A: ibar=0.00970 Lu=0.980885 closed form=0.980885  C1 cu<cf True  C2 True  phi=1.0 phi_c=2.045
+   grid violations of monotonicity/invariance on I: 0; min dT_c/dL^e = 0
+A phi=1.5: ibar=0.00970 Lu=0.980885 closed form=0.980885  C1 cu<cf True  C2 True  phi=1.5 phi_c=2.052
+   grid violations of monotonicity/invariance on I: 0; min dT_c/dL^e = 0
+B: ibar=0.03971 Lu=0.925078 closed form=0.925078  C1 cu<cf True  C2 True  phi=1.5 phi_c=6.187
+   grid violations of monotonicity/invariance on I: 0; min dT_c/dL^e = -1.11e-09
+T decreasing in ibar on grid: True
+stable manifold within I: c^e monotone decreasing in L^e: True  c range 0.2405900287807882 0.24750403528119022
