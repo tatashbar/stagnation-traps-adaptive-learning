@@ -17,7 +17,7 @@ to 4). They are different objects.
 | Output file | Program and arguments | What it gives |
 |---|---|---|
 | `check1.txt` | `check1.py` | Propositions 1 and 2: the two Jacobians against finite differences. |
-| `basins.txt`, `fig.txt` | `basins.py`, then `fig.py` | Figure 1. `basins.py` writes `manifold.npy` and `grid.npy` (about 15 minutes; copies are in `code/`); `fig.py` reads them, runs the two hikes of panel (b) and writes `phase_plane.png`. |
+| `basins.txt`, `fig.txt` | `basins.py`, then `fig.py` | Figure 1. `basins.py` writes `manifold.npy` and `grid.npy` (about 15 minutes; copies are in `code/`); `fig.py` reads them, runs the two hikes of panel (b), writes `phase_plane.png` and prints a check of the grid (see the notes). |
 | `hikes.txt` | `hikes.py` | Table 1 (the rows `cap=True`), and the grid classification quoted under Figure 1 (line `grid`). |
 | `round2_checks.txt` | `round2_checks.py` | Lemma 3: the bound `phi_c` and the 120 by 120 grid check of monotonicity; calibration B. Reads `manifold.npy`. |
 | `calib2.txt` | `calib2.py` | Calibration B: a stagnation gap of 7.5 percent and the neutral rate that goes with it. |
@@ -65,7 +65,10 @@ they are kept for the record.
   that is then capped); a local folder name was removed from that line.
 - `basins.txt` prints the grid points that do not return to full employment as "other", and none as
   "collapse": its test for collapse (a consumption forecast below 1e-6 within 4,000 periods) is too strict,
-  because forecasts fall toward zero slowly. `hikes.py` classifies a grid of the same kind with the collapse
-  region of Lemma 2 (line `grid` of `hikes.txt`: 40 percent return, 60 percent collapse, none left over), and
-  Figure 1 labels these points as collapsing.
+  because forecasts fall toward zero slowly. `hikes.py` classifies a 30 by 30 grid on the same ranges with the
+  collapse region of Lemma 2 (line `grid` of `hikes.txt`: 40 percent return, 60 percent collapse, none left
+  over), and `fig.py` checks that every point of `grid.npy` that does not return enters that region
+  (`fig.txt`: 921 points, none missing). Figure 1 labels these points as collapsing.
+- In `hikes.txt` the threshold for `phi=1.0`, `gain=0.05`, `N=20` is printed as 0.0415; to more digits it is
+  0.04146, and Table 1 has 0.041.
 - The figures in the paper are the PNG files written by `fig.py` and `fig_separation.py`.

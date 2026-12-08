@@ -19,14 +19,14 @@ so that growth is lower for good?
 
 ## What is in the paper
 
-Learning is steady-state Euler-equation learning: agents forecast next period's consumption and employment
+Learning is steady-state Euler-equation learning: households and firms forecast next period's consumption and employment
 and update the forecasts from outcomes. `r - g` is the log gap between the real rate and growth at full
 employment, `d` the fastest fall of nominal wages that the labour market allows, `rho` the rate of time
 preference and `sigma` the inverse of the elasticity of intertemporal substitution.
 
 - The baseline trap is a tipping point. In Benigno and Fornaro's own setting (`sigma > 1`) the stagnation
   steady state is a saddle under learning (Proposition 1), and full employment is E-stable under Benigno and
-  Fornaro's condition for local determinacy (Proposition 2). Forecasts above the saddle's stable manifold recover; forecasts far enough
+  Fornaro's condition for local determinacy (Proposition 2). In the computed baseline, forecasts above the saddle's stable manifold recover (Figure 1); forecasts far enough
   below it collapse to zero growth (Lemma 2). When the learning map is monotone, every path of the
   E-stability ODE goes to full employment, to the saddle or to the collapse point, and policy paths can be
   ordered (Theorem 1, Corollary 1). In the baseline the hikes needed to tip the economy are large (Table 1).
@@ -47,8 +47,8 @@ preference and `sigma` the inverse of the elasticity of intertemporal substituti
   while the basin of full employment under the rule does not depend on the hold (Proposition 6).
 - Numbers. In two computed parameter sets where the economy returns to full employment after expectation
   shocks of up to 1.5 and 2.3 percent, holding the rate 0.14 points above neutral for 12 periods in the
-  first, and 0.33 points for 16 periods in the second, sends it to a trap; in the computed cases, holding a
-  cut of the same size returns it to full employment (Tables 3 and 4). Growth in these two traps is near
+  first, and 0.33 points for 16 periods in the second, sends it to a trap (Tables 3 and 4); in the computed cases,
+  holding a cut of the same size returns it to full employment (Section 6.1). Growth in these two traps is near
   zero because the wage floor is set just below the rate of time preference.
 
 ## What is known and is used as such
@@ -56,7 +56,8 @@ preference and `sigma` the inverse of the elasticity of intertemporal substituti
 - The model, its two steady states and the steady-state identity `beta g^(1-sigma) = psi(L)` are Benigno and
   Fornaro's (2018). What is added to the identity is its reading for `sigma < 1`.
 - E-stability and the learning scheme follow Evans and Honkapohja (2001). That E-stability holds at
-  full employment under their determinacy condition is a result of the kind shown by McCallum (2007).
+  full employment under Benigno and Fornaro's determinacy condition is a result of the kind shown by
+  McCallum (2007).
 - That an interest-rate peg is unstable under learning is Howitt's (1992); Evans and McGough (2018) show it
   for a peg at a higher rate in New Keynesian models. Proposition 5 carries it into this model.
 - Saddle-type liquidity traps under learning are known from Evans, Guse and Honkapohja (2008) and Evans,
@@ -86,8 +87,8 @@ preference and `sigma` the inverse of the elasticity of intertemporal substituti
 ## How to check
 
 Python 3 with `numpy`, `scipy` and `matplotlib`. Run the programs from inside `code/`.
-`outputs/README.md` lists the command and the output file behind each number. `fig.py` and `round2_checks.py` read
-`manifold.npy` and `grid.npy`, which `basins.py` writes; copies of the two files are in `code/`. To rebuild the paper: `pdflatex stagnation_traps_learning.tex`, three times,
+`outputs/README.md` lists the command and the output file behind each number. `fig.py` reads `manifold.npy` and
+`grid.npy`, and `round2_checks.py` reads `manifold.npy`; `basins.py` writes both, and copies are in `code/`. To rebuild the paper: `pdflatex stagnation_traps_learning.tex`, three times,
 in `paper/`; the reference list is written out in the source, so no bibliography program is needed.
 
 ## How this work was carried out

@@ -1,1 +1,3 @@
 $ python fig.py
+grid points that return to full employment: 600
+grid points that do not return: 921 ; of these, not entering the collapse region of Lemma 2: 0

@@ -4,7 +4,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{enumitem}
-\usepackage[hidelinks,hyperfootnotes=false]{hyperref}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Stagnation Traps under Adaptive Learning: When a Held Rate Hike Costs Growth for Good},pdfauthor={Tohid Atashbar}]{hyperref}
 \usepackage{etoolbox}
 \DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
 \DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
@@ -43,6 +43,7 @@ represent the views of the IMF, its Executive Board, or IMF management.}}
 \date{Version v1.0, 8 December 2026}
 
 \begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
 \maketitle
 
 \begin{abstract}
@@ -150,7 +151,7 @@ So under learning the economy does not settle in $E_u$, except from forecasts ex
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{phase_plane.png}
-\caption{Learning dynamics in the baseline model (calibration A: $\beta=0.99$, $\sigma=2$, $\gamma=1.05$, $\varpi$ from $\alpha=0.5$, $\pw=0.98$, $\gf=1.02$, constant gain $0.05$). (a) Initial forecasts return to full employment or collapse; the boundary is the stable manifold of the stagnation saddle $E_u$. In the grid check of \texttt{hikes.py}, which uses the collapse region of Lemma~\ref{lem:collapse}, 40\% of the grid converges to full employment, 60\% collapses and no point is left unclassified. (b) Expected employment after an increase of the rule's intercept held for 20 periods from full employment: with a hike of 0.040 forecasts come close to the saddle and return, with a hike of 0.043 they collapse (Table~\ref{tab:baseline} has the threshold at 0.042). Code: \texttt{basins.py}, \texttt{fig.py}.}
+\caption{Learning dynamics in the baseline model (calibration A: $\beta=0.99$, $\sigma=2$, $\gamma=1.05$, $\varpi$ from $\alpha=0.5$, $\pw=0.98$, $\gf=1.02$, $\phi=1$, constant gain $0.05$). (a) Initial forecasts return to full employment or collapse; the curve is the stable manifold of the stagnation saddle $E_u$ under the E-stability ODE, and the boundary at gain 0.05 lies within 0.0002 of it. In the grid check of \texttt{hikes.py}, which uses the collapse region of Lemma~\ref{lem:collapse}, 40\% of a coarser grid returns to full employment, 60\% collapses and no point is left unclassified; \texttt{fig.py} checks that every point drawn that does not return enters that region. (b) Expected employment after an increase of the rule's intercept held for 20 periods from full employment: with a hike of 0.040 forecasts come close to the saddle and return, with a hike of 0.043 they collapse (Table~\ref{tab:baseline} has the threshold at 0.041). Code: \texttt{basins.py}, \texttt{fig.py}.}
 \label{fig:phase}
 \end{figure}
 
@@ -196,7 +197,7 @@ The formula is one line from \hyperlink{cite.bf2018}{Benigno and Fornaro} (\hype
 \begin{equation}
 \Delta^*(N)\le K\ib/(1-(1-\bar\gamma)^N)+o(\ib). \label{eq:propT}
 \end{equation}
-The bound is sufficient and not sharp. In calibration A the hike at which the comparison point falls below $E_u$ is 0.336, 0.148, 0.061 and 0.043 at $N=4,8,20,40$ and gain 0.05 (\texttt{round2\_more.py}), against computed thresholds of 0.280, 0.122, 0.042 and 0.023.
+The bound is sufficient and not sharp. In calibration A the hike at which the comparison point falls below $E_u$ is 0.336, 0.148, 0.061 and 0.043 at $N=4,8,20,40$ and gain 0.05 (\texttt{round2\_more.py}), against computed thresholds of 0.280, 0.122, 0.041 and 0.023.
 
 Table~\ref{tab:baseline} reports computed thresholds. They are large: in the baseline, a quantitative claim that realistic tightening tips the economy is not supported.
 
@@ -209,7 +210,7 @@ Table~\ref{tab:baseline} reports computed thresholds. They are large: in the bas
 $\phi$ & gain & $N=1$ & $N=4$ & $N=8$ & $N=20$ & $N=40$\\
 \midrule
 1.0 & 0.02 & none & none & 0.373 & 0.123 & 0.054\\
-1.0 & 0.05 & none & 0.280 & 0.122 & 0.042 & 0.023\\
+1.0 & 0.05 & none & 0.280 & 0.122 & 0.041 & 0.023\\
 1.0 & 0.10 & none & 0.120 & 0.053 & 0.023 & 0.015\\
 1.5 & 0.05 & none & 0.345 & 0.154 & 0.058 & 0.034\\
 3.0 & 0.05 & none & none & 0.255 & 0.109 & 0.070\\
@@ -427,7 +428,7 @@ Under adaptive learning, Benigno and Fornaro's stagnation trap is a tipping poin
 
 {\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
 
-\textbf{Status of the claims:} Every statement and every proof was derived again in two separate AI-assisted readings, and the text as changed after them was read a third time, which led to further changes; those changes were then checked once more. The readings found no main result false, and they led to these changes against the first draft. Lemma~\ref{lem:teq} is proved for every $\sigma>0$; the draft proved it for $\sigma>1$. Theorem~\ref{thm:G} states all its hypotheses and has a full proof for the E-stability ODE. In the kinked family the condition for full employment to be E-stable has a trace condition next to $\phi>n-a$. Theorem~\ref{thm:Z} needs no assumption on the sign of $H$, and Theorem~\ref{thm:Z2}(iii) no longer places the intermediate steady state at the ZLB. The bound on the basin radius is the distance to the saddle, and the basin radius of set A in Table~\ref{tab:sets} was corrected from 0.43\% to 0.39\% (and that of set W from 1.53\% to 1.52\%) after a search over more directions; no conclusion changes. Summary statements were narrowed, so that the window, the sufficiency result and the absorbing property carry their conditions. A stagnation steady state is now defined as one at the ZLB, with a remark on steady states with slack off the ZLB (Remark~\ref{rem:offzlb}). The descriptions of several cited papers were corrected.
+\textbf{Status of the claims:} Every statement and every proof was derived again in two separate AI-assisted readings, and the text as changed after them was read a third time, which led to further changes; every later change was then read by a second reader. The readings found no main result false, and they led to these changes against the first draft. Lemma~\ref{lem:teq} is proved for every $\sigma>0$; the draft proved it for $\sigma>1$. Theorem~\ref{thm:G} states all its hypotheses and has a full proof for the E-stability ODE. In the kinked family the condition for full employment to be \mbox{E-stable} has a trace condition next to $\phi>n-a$. Theorem~\ref{thm:Z} needs no assumption on the sign of $H$, and Theorem~\ref{thm:Z2}(iii) no longer places the intermediate steady state at the ZLB. The bound on the basin radius is the distance to the saddle, and the basin radius of set A in Table~\ref{tab:sets} was corrected from 0.43\% to 0.39\% (and that of set W from 1.53\% to 1.52\%) after a search over more directions; no conclusion changes. Summary statements were narrowed, so that the window, the sufficiency result and the absorbing property carry their conditions. A stagnation steady state is now defined as one at the ZLB, with a remark on steady states with slack off the ZLB (Remark~\ref{rem:offzlb}). The descriptions of several cited papers were corrected.
 
 The lemmas, propositions, theorems and corollaries are proved under their stated assumptions, with these qualifications. The proof of Lemma~\ref{lem:mono} is described and not written out. Theorem~\ref{thm:G} is for the E-stability ODE; its version for constant gain is open. The bound \eqref{eq:propT} is a first-order bound. Proposition~\ref{prop:Q} is for the linearized hold dynamics. The following are computed and not proved: every table and figure; the basin radii; the held-hike thresholds, and that held cuts return the economy to full employment; the geometric law in the nonlinear model; local stability of full employment at the kink made by the employment cap; the numbers on shifts of the rule's intercept; the grid checks of monotonicity; the sweep of 100 parameter combinations; the two smooth-curve cases without a trap; the distance $r_u$; and the example of Remark~\ref{rem:offzlb}. The programs were run again on another occasion and reproduce the numbers in the text; two slow programs, \texttt{hikes.py} and \texttt{learnable\_sim.py}, were stopped before their last part, which gives no number in the text.
 
