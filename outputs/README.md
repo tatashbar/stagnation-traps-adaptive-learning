@@ -33,6 +33,7 @@ to 4). They are different objects.
 | `set_checks.txt` | `set_checks.py` | The window `0 < r-g < d < rho` for the three sets, the Jacobians at full employment, the distance to the saddle, the growth-loss identity, the determinant while the rate is held, and the constants of Proposition 6. |
 | `fig_separation.txt` | `fig_separation.py` | Figure 2 (the program prints nothing; it writes `fig_separation.png` and `fig_separation.pdf` from numbers copied from the `round5` and `basin_radius` outputs). |
 | `round4d.txt` | `round4d.py` | A second computation of the held-hike thresholds of set A. |
+| `wealth_utility.txt` | `wealth_utility.py` | Section 5.3 (utility from wealth): the values of `delta*`, the Jacobians of Theorem 6 against finite differences, the concavity used in Theorem 7, the steady states of Examples 1 to 3 and the learning paths quoted in the text. |
 
 ## Other outputs
 

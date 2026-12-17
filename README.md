@@ -1,6 +1,6 @@
 # Stagnation Traps under Adaptive Learning: When a Held Rate Hike Costs Growth for Good
 
-Tohid Atashbar. Version v1.1, 8 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version v1.2, 17 December 2026. Not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24964315 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.24975730 . Version 1.0: https://doi.org/10.5281/zenodo.24964316 .
 
@@ -31,7 +31,8 @@ preference and `sigma` the inverse of the elasticity of intertemporal substituti
   E-stability ODE goes to full employment, to the saddle or to the collapse point, and policy paths can be
   ordered (Theorem 1, Corollary 1). In the baseline the hikes needed to tip the economy are large (Table 1).
 - When a trap can be learned. A stagnation steady state is, throughout, a steady state with slack at which
-  the zero lower bound binds. With a wage Phillips curve it is learnable only if `sigma < 1` and wage growth
+  the zero lower bound binds. With Benigno and Fornaro's representative household and a wage Phillips curve,
+  it is learnable only if `sigma < 1` and wage growth
   is insensitive to slack at the trap (Theorem 2, Corollary 2). A learnable trap requires `r - g < d`; with
   a well-posed full employment the window is `0 < r - g < d`, and it is empty when nominal wages cannot fall
   (Theorems 3 and 4). Conversely, when `sigma < 1` and `r - g < d < rho`, a Phillips curve that sits at its
@@ -40,6 +41,20 @@ preference and `sigma` the inverse of the elasticity of intertemporal substituti
   `(d - (r - g))/(1 - sigma)` and an employment gap of `sigma` times that (Theorem 5). Steady states with
   slack and a positive policy rate are a different matter: they can exist and be E-stable also with
   `sigma > 1` and a zero wage floor (Remark 2), and the results above do not cover them.
+- Utility from wealth (Section 5.3, new in version 1.2). The conditions above rest on the representative
+  household, whose long-run elasticity of consumption with respect to the real rate is infinite. With utility
+  from (zero net supply) bond wealth this elasticity is finite, as in overlapping-generations models and
+  models with idiosyncratic risk. Let `delta` be the share of the marginal value of saving that comes from
+  wealth at a steady state. A no-growth steady state at the zero lower bound is then E-stable for every
+  `sigma` when wage inflation is constant, also with a zero floor on wage growth; a steady state with growth
+  at the zero lower bound is a saddle if `delta < delta*` and can be E-stable if `delta > delta*`, where
+  `delta* = m h/(sigma - k + m h)` is about 0.25 for `sigma = 2` and 0.08 for `sigma = 1.05` (Theorem 6,
+  Corollary 3). With constant wage inflation and `sigma > 1`, every zero-lower-bound steady state with growth
+  next to full employment is a saddle, and a learnable trap with growth exists only if full employment is
+  not a steady state with a positive policy rate (Theorem 7). In a computed example with `sigma = 2` and zero
+  wage inflation, full employment, a saddle and a no-growth trap with employment 0.93 coexist, both outer
+  steady states E-stable, with `delta = 0.01` at the trap. A computed example of a learnable trap with growth
+  next to full employment needs wage inflation near 40 percent and a log real rate near -0.30 a period.
 - Policy. Once expectations have settled near the learnable trap, no later cut of the rule's intercept
   dislodges them (Proposition 4). A central bank that holds the rate fixed instead of following its rule makes full
   employment a saddle for as long as it holds (Proposition 5; this is Howitt's peg instability in this model).
@@ -63,6 +78,10 @@ preference and `sigma` the inverse of the elasticity of intertemporal substituti
 - Saddle-type liquidity traps under learning are known from Evans, Guse and Honkapohja (2008) and Evans,
   Honkapohja and Mitra (2022); Gibbs (2018) shows a learnable secular-stagnation steady state in an
   overlapping-generations model.
+- Utility from wealth: Michau (2018) obtains a secular-stagnation steady state with a preference for wealth;
+  Michaillat and Saez (2021) put wealth in the utility function of a New Keynesian model; McKay, Nakamura and
+  Steinsson (2017) derive a discounted Euler equation from income risk and borrowing constraints. Section 5.3
+  uses the form of Michaillat and Saez in the Benigno-Fornaro economy under learning.
 - No earlier study of the Benigno and Fornaro model under learning was found. The working paper with the
   closest title (Aoki 2026, SSRN) studies a New Keynesian model without endogenous growth.
 
@@ -83,6 +102,19 @@ preference and `sigma` the inverse of the elasticity of intertemporal substituti
   computed, not proved. The basin radii are minima over a finite set of directions.
 - In the three parameter sets a period reads as a year, so holds of 12 to 16 periods are long.
 - The calibrated version of Benigno and Fornaro's model is not analysed.
+- The results on utility from wealth (Section 5.3) cover steady states and their E-stability under one form
+  of the household problem; overlapping generations and idiosyncratic risk are not modelled, and the policy
+  experiments of Section 6 are not redone. The examples there are computed, not proved.
+
+## Changes in version 1.2
+
+Version 1.2 adds Section 5.3 on utility from wealth (Theorems 6 and 7, Corollary 3, three computed examples)
+and the program `code/wealth_utility.py` with its output `outputs/wealth_utility.txt`. No earlier result
+changes. The statements that hold only for the representative household (Corollary 2, Theorem 3,
+Theorem 4) are now marked as such in the abstract, the introduction, Section 5, the limits, the conclusion and
+this file. The literature review adds Michau (2018), Michaillat and Saez (2021) and McKay, Nakamura and
+Steinsson (2017). The paper thanks Luca Fornaro for helpful comments. The status paragraph of the paper's last section no
+longer lists the revisions made before version 1.0.
 
 ## Changes in version 1.1
 
@@ -96,7 +128,8 @@ held cuts are reported, which program reads which file), and `outputs/README.md`
 
 Python 3 with `numpy`, `scipy` and `matplotlib`. Run the programs from inside `code/`.
 `outputs/README.md` lists the command and the output file behind each number. `fig.py` reads `manifold.npy` and
-`grid.npy`, and `round2_checks.py` reads `manifold.npy`; `basins.py` writes both, and copies are in `code/`. To rebuild the paper: `pdflatex stagnation_traps_learning.tex`, three times,
+`grid.npy`, and `round2_checks.py` reads `manifold.npy`; `basins.py` writes both, and copies are in `code/`.
+`wealth_utility.py` (Section 5.3) runs in about three minutes. To rebuild the paper: `pdflatex stagnation_traps_learning.tex`, three times,
 in `paper/`; the reference list is written out in the source, so no bibliography program is needed.
 
 ## How this work was carried out

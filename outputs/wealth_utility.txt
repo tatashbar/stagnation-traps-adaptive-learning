@@ -1,0 +1,74 @@
+$ python -I wealth_utility.py
+delta* = m h/(sigma - k + m h) with nu = 0, m = 1, k = 0.48 (k at E_f in calibration A):
+   sigma=1.01: delta*=0.0183
+   sigma=1.05: delta*=0.0771
+   sigma=1.1: delta*=0.1279
+   sigma=1.25: delta*=0.2062
+   sigma=1.5: delta*=0.2463
+   sigma=2.0: delta*=0.2475
+   sigma=3.0: delta*=0.2092
+=== Example 1: sigma = 2, psi = 1 (no-growth trap) ===
+sigma=2.0 beta=0.99 piw=1.000000 psim=1.000000 n=0.0 phi=1.0 xi=0.185208 gf=1.02 Psi=0.249855 kap=0.117494
+ibar=0.018614  kink of rule L_k=0.981726  delta at L=1: 0.011346  no-entry bound 1/(beta X)=0.961169
+L=0.930000 g=1.000000 c=0.232365 i=0.000000 psi=1.000000 delta=0.010000 log real rate=0.00000 |T(v)-v|=8.9e-16
+   eigenvalues of DT-I (finite differences): [-0.01 -1.  ]  -> E-stable
+   analytic DT-I = [[-0.01, 0.0], [0.99, -1.0]]  (nu=0.0)
+   max |analytic - finite difference| = 1.33e-09; det formula 0.010000 vs det 0.010000
+L=0.962538 g=1.000712 c=0.240411 i=0.000000 psi=1.000000 delta=0.010705 log real rate=0.00071 |T(v)-v|=2.2e-16
+   eigenvalues of DT-I (finite differences): [ 0.66423 -0.71245]  -> saddle
+   analytic DT-I = [[-0.021182, 0.489409], [0.968121, -0.027041]]  (nu=0.0)
+   max |analytic - finite difference| = 1.36e-09; det formula -0.473234 vs det -0.473234
+   m=0.999652 k=0.488899 delta*=0.248555
+L=1.000000 g=1.020000 c=0.247505 i=0.018614 psi=1.000000 delta=0.011346 log real rate=0.03825 |T(v)-v|=3.3e-16
+   eigenvalues of DT-I (finite differences): [-0.28075 -0.73252]  -> E-stable
+   Example 1: on g>1 at the ZLB, max second derivative of G in ln L = -2.7617e-01 (negative: concave); max k = 0.4892 < sigma = 2.0
+ learning, constant gain 0.05:
+   1% pessimistic shock: start ce=0.245030 Le=0.990000 -> after 4000 periods ce=0.247505 Le=1.000000 (L=1.000000, g=1.020000, i=0.018614)
+   3% pessimistic shock: start ce=0.240080 Le=0.970000 -> after 4000 periods ce=0.247505 Le=1.000000 (L=1.000000, g=1.020000, i=0.018614)
+   5% pessimistic shock: start ce=0.235130 Le=0.950000 -> after 4000 periods ce=0.232733 Le=0.931474 (L=0.931459, g=1.000000, i=0.000000)
+   10% pessimistic shock: start ce=0.222754 Le=0.900000 -> after 4000 periods ce=0.230993 Le=0.924507 (L=0.924562, g=1.000000, i=0.000000)
+   30% pessimistic shock: start ce=0.173253 Le=0.700000 -> after 4000 periods ce=0.220782 Le=0.883642 (L=0.884072, g=1.000000, i=0.000000)
+   2% above the trap: start ce=0.237012 Le=0.948600 -> after 20000 periods ce=0.232365 Le=0.930001 (L=0.930001, g=1.000000, i=0.000000)
+   2% below the trap: start ce=0.227718 Le=0.911400 -> after 20000 periods ce=0.232365 Le=0.929999 (L=0.929999, g=1.000000, i=0.000000)
+   proportional shock to both forecasts that tips the economy (gain 0.05): 0.03232 to 0.03232
+ path from a 5% pessimistic shock (period: Le, L, g, i):
+   t=0: Le=0.950000 L=0.940953 g=1.000000 i=0.000000
+   t=10: Le=0.946359 L=0.940897 g=1.000000 i=0.000000
+   t=50: Le=0.941475 L=0.940678 g=1.000000 i=0.000000
+   t=100: Le=0.940569 L=0.940409 g=1.000000 i=0.000000
+   t=200: Le=0.939995 L=0.939894 g=1.000000 i=0.000000
+   t=500: Le=0.938583 L=0.938496 g=1.000000 i=0.000000
+   t=1000: Le=0.936664 L=0.936597 g=1.000000 i=0.000000
+   t=2000: Le=0.934025 L=0.933984 g=1.000000 i=0.000000
+   t=5000: Le=0.930893 L=0.930884 g=1.000000 i=0.000000
+   t=10000: Le=0.930073 L=0.930072 g=1.000000 i=0.000000
+   t=20000: Le=0.930000 L=0.930000 g=1.000000 i=0.000000
+=== Example 2: sigma = 2, constant psi, trap with growth (full employment needs ibar < 0) ===
+sigma=2.0 beta=0.99 piw=1.381930 psim=1.381930 n=0.0 phi=1.0 xi=5.443153 gf=1.05 Psi=0.249855 kap=0.110876
+ibar=-0.010503  kink of rule L_k=1.000000  delta at L=1: 0.324890  no-entry bound 1/(beta X)=0.907029
+L=0.950000 g=1.023413 c=0.234766 i=0.000000 psi=1.381930 delta=0.300000 log real rate=-0.30034 |T(v)-v|=2.2e-16
+   eigenvalues of DT-I (finite differences): [-0.70747 -0.12005]  -> E-stable
+   analytic DT-I = [[-0.461538, 0.269231], [0.311932, -0.36598]]  (nu=0.0)
+   max |analytic - finite difference| = 2.08e-09; det formula 0.084932 vs det 0.084932
+   m=0.989063 k=0.478054 delta*=0.245245
+   Example 2: on g>1 at the ZLB, max second derivative of G in ln L = -9.8889e-01 (negative: concave); max k = 0.4892 < sigma = 2.0
+=== Example 3: sigma = 2, kinked psi, trap with growth next to full employment ===
+sigma=2.0 beta=0.99 piw=1.424530 psim=1.381930 n=3.0 phi=4.0 xi=5.443153 gf=1.05 Psi=0.249855 kap=0.110876
+ibar=0.020000  kink of rule L_k=0.995062  delta at L=1: 0.324890  no-entry bound 1/(beta X)=0.907029
+L=0.950000 g=1.023413 c=0.234766 i=0.000000 psi=1.381930 delta=0.300000 log real rate=-0.30034 |T(v)-v|=1.1e-16
+   eigenvalues of DT-I (finite differences): [-0.70747 -0.12005]  -> E-stable
+   analytic DT-I = [[-0.461538, 0.269231], [0.311932, -0.36598]]  (nu=0.0)
+   max |analytic - finite difference| = 2.08e-09; det formula 0.084932 vs det 0.084932
+   m=0.989063 k=0.478054 delta*=0.245245
+L=0.992831 g=1.046229 c=0.242938 i=0.000000 psi=1.394111 delta=0.321248 log real rate=-0.28706 |T(v)-v|=0.0e+00
+   eigenvalues of DT-I (finite differences): [-0.68311  2.03231]  -> saddle
+   analytic DT-I = [[-0.48628, 1.79802], [0.275707, 1.835488]]  (nu=3.0)
+   max |analytic - finite difference| = 8.93e-10; det formula -1.388287 vs det -1.388287
+   m=0.979337 k=0.467629 delta*=0.691057
+L=1.000000 g=1.050000 c=0.244311 i=0.020000 psi=1.424530 delta=0.324890 log real rate=-0.28525 |T(v)-v|=5.6e-17
+   eigenvalues of DT-I (finite differences): [-0.6868  -0.23092]  -> E-stable
+   floor of psi reached below L_m = 0.989931
+   0.2% pessimistic shock: start ce=0.243822 Le=0.998000 -> after 4000 periods ce=0.244311 Le=1.000000 (L=1.000000, g=1.050000, i=0.020000)
+   1.0% pessimistic shock: start ce=0.241868 Le=0.990000 -> after 4000 periods ce=0.234766 Le=0.950000 (L=0.950000, g=1.023413, i=0.000000)
+   3.0% pessimistic shock: start ce=0.236982 Le=0.970000 -> after 4000 periods ce=0.234766 Le=0.950000 (L=0.950000, g=1.023413, i=0.000000)
+   1% above the trap: start ce=0.237114 Le=0.959500 -> after 4000 periods ce=0.234766 Le=0.950000 (L=0.950000, g=1.023413, i=0.000000)
